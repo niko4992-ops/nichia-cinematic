@@ -85,14 +85,34 @@ def init_db():
 init_db()
 
 
-# --- PWA ASSETS (Logo Proposta 1, Manifest, Service Worker) ---
+# --- PWA ASSETS (Logo N! Boutique Noir, Manifest, Service Worker) ---
 LOGO_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0B0A0A"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#E84A27" stroke-width="14" stroke-opacity="0.35"/>
-  <circle cx="256" cy="256" r="168" fill="none" stroke="#E84A27" stroke-width="18"/>
-  <circle cx="256" cy="256" r="136" fill="none" stroke="#F3EFE6" stroke-width="4" stroke-opacity="0.22" stroke-dasharray="14 10"/>
-  <path d="M188 336V176L324 336V176" fill="none" stroke="#F3EFE6" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="372" cy="140" r="22" fill="#E84A27"/>
+  <defs>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5E36"/>
+      <stop offset="100%" stop-color="#D93211"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="55%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#E84A27" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B0A0A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0D0B0B"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#F3EFE6" stroke-opacity="0.24" stroke-width="10"/>
+
+  <!-- Fascio rosso-arancio dietro la N -->
+  <polygon points="104,108 168,108 310,398 128,398" fill="url(#beam)"/>
+
+  <!-- Lettera N in bianco avorio -->
+  <path d="M126 392V120H174L266 306V120H310V392H264L170 202V392H126Z" fill="#F3EFE6"/>
+
+  <!-- Fascio leggero dietro il punto esclamativo -->
+  <polygon points="348,144 416,162 406,386 346,386" fill="#E84A27" fill-opacity="0.22"/>
+
+  <!-- Punto esclamativo ! -->
+  <polygon points="346,140 398,140 388,296 356,296" fill="url(#beam)"/>
+  <circle cx="372" cy="356" r="28" fill="url(#beam)"/>
 </svg>"""
 
 
@@ -114,7 +134,7 @@ def pwa_manifest():
         "orientation": "portrait",
         "icons": [
             {
-                "src": "/icon.svg",
+                "src": "/icon.svg?v=2",
                 "sizes": "any",
                 "type": "image/svg+xml",
                 "purpose": "any maskable"
