@@ -176,7 +176,6 @@ def is_excluded_for_viewer(watched_row, viewer):
         return False
     wb = watched_row.get("watched_by") or "both"
     if viewer == "both":
-        # Se guardiamo insieme, escludi tutto ciò che ha visto uno dei due o entrambi
         return True
     if viewer == "me":
         return wb in ("me", "both")
@@ -545,7 +544,7 @@ def api_calibration():
         return jsonify({"error": str(e)}), 500
 
 
-# --- LIBRERIA ---
+# --- LIBRERIA & RESET ---
 @app.route("/api/library", methods=["GET"])
 def api_library_get():
     _, rows = get_watched_map()
@@ -580,6 +579,12 @@ def api_library_save():
             poster_path = excluded.poster_path
     """, (tmdb_id, media_type, title, poster, year, rating, watched_by))
     return jsonify({"status": "saved", "rating": rating, "watched_by": watched_by})
+
+
+@app.route("/api/library/reset", methods=["POST"])
+def api_library_reset():
+    db_execute("DELETE FROM watched")
+    return jsonify({"status": "reset"})
 
 
 if __name__ == "__main__":
