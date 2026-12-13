@@ -41,7 +41,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Grana pellicola Boutique Noir */
     body::before {
       content: "";
       position: fixed;
@@ -54,7 +53,6 @@
 
     .serif { font-family: 'Playfair Display', serif; }
 
-    /* HEADER */
     header {
       position: sticky;
       top: 0;
@@ -74,51 +72,19 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-text h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.35rem;
-      letter-spacing: 0.02em;
-      line-height: 1;
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.65rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-top: 3px;
-      font-weight: 700;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-text h1 { font-family: 'Playfair Display', serif; font-size: 1.35rem; letter-spacing: 0.02em; line-height: 1; }
+    .brand-text span { display: block; font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-2); margin-top: 3px; font-weight: 700; }
 
     .desktop-nav { display: flex; gap: 8px; }
-
     .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 99px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 9px 16px; border-radius: 99px; font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
     }
     .nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-    .nav-btn.active {
-      color: var(--text);
-      background: rgba(232, 74, 39, 0.14);
-      border-color: rgba(232, 74, 39, 0.45);
-    }
+    .nav-btn.active { color: var(--text); background: rgba(232, 74, 39, 0.14); border-color: rgba(232, 74, 39, 0.45); }
 
-    /* MAIN */
     main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
 
     .tab-section { display: none; animation: fadeIn 0.22s ease; }
@@ -132,200 +98,102 @@
       padding: 26px;
       margin-bottom: 26px;
     }
-
-    .vibe-box {
-      background: radial-gradient(circle at top right, rgba(232, 74, 39, 0.18), transparent 55%), var(--surface);
-    }
-
+    .vibe-box { background: radial-gradient(circle at top right, rgba(232, 74, 39, 0.18), transparent 55%), var(--surface); }
     .vibe-box h2 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 600; }
     .vibe-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
 
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
-
     .input-noir {
-      flex: 1;
-      min-width: 220px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      outline: none;
-      transition: border 0.2s;
+      flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 13px 16px; border-radius: 12px; font-size: 0.95rem;
+      font-family: inherit; outline: none; transition: border 0.2s;
     }
     .input-noir:focus { border-color: var(--accent); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #C93314);
-      color: #fff;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 6px 20px var(--accent-glow);
+      color: #fff; border: none; padding: 13px 22px; border-radius: 12px;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 6px 20px var(--accent-glow);
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 12px 18px; border-radius: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s;
     }
     .btn-ghost:hover { border-color: var(--accent); }
 
+    .btn-danger {
+      background: rgba(232, 74, 39, 0.12); color: #FF7A59; border: 1px solid rgba(232, 74, 39, 0.35);
+      padding: 12px 16px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-danger:hover { background: rgba(232, 74, 39, 0.25); }
+
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 24px 0 16px;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 24px 0 16px; flex-wrap: wrap; gap: 12px;
     }
 
-    /* GRIGLIA */
-    .movie-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 18px;
-    }
+    .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 18px; }
 
     .movie-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-      display: flex;
-      flex-direction: column;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; position: relative;
     }
     .movie-card:hover { transform: translateY(-4px); border-color: rgba(232, 74, 39, 0.5); }
 
-    .poster-wrap {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      background: #1a1717;
-      overflow: hidden;
-    }
+    .poster-wrap { position: relative; aspect-ratio: 2 / 3; background: #1a1717; overflow: hidden; }
     .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .badge-vote {
-      position: absolute;
-      top: 8px; right: 8px;
-      background: rgba(11, 10, 10, 0.85);
-      color: var(--gold);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(229, 185, 92, 0.3);
+      position: absolute; top: 8px; right: 8px; background: rgba(11, 10, 10, 0.85);
+      color: var(--gold); font-size: 0.74rem; font-weight: 700; padding: 4px 8px;
+      border-radius: 8px; border: 1px solid rgba(229, 185, 92, 0.3);
     }
-
     .badge-status {
-      position: absolute;
-      top: 8px; left: 8px;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 8px;
+      position: absolute; top: 8px; left: 8px; background: var(--accent);
+      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
     }
-
     .badge-who {
-      position: absolute;
-      bottom: 8px; left: 8px;
-      background: rgba(11, 10, 10, 0.82);
-      color: var(--text);
-      font-size: 0.7rem;
-      padding: 3px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      position: absolute; bottom: 8px; left: 8px; background: rgba(11, 10, 10, 0.82);
+      color: var(--text); font-size: 0.7rem; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border);
     }
 
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
     .card-title { font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
     .card-meta { font-size: 0.76rem; color: var(--muted); }
     .card-reason {
-      font-size: 0.78rem;
-      color: #D9CFC3;
-      background: rgba(232, 74, 39, 0.10);
-      border-left: 2px solid var(--accent);
-      padding: 6px 8px;
-      border-radius: 4px;
-      margin-top: 4px;
-      line-height: 1.35;
+      font-size: 0.78rem; color: #D9CFC3; background: rgba(232, 74, 39, 0.10);
+      border-left: 2px solid var(--accent); padding: 6px 8px; border-radius: 4px; margin-top: 4px; line-height: 1.35;
     }
 
-    /* FORM & CHIPS */
     .q-group { margin-bottom: 18px; }
     .q-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 9px; display: block; font-weight: 700; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 99px; font-size: 0.85rem; cursor: pointer; transition: all 0.15s;
     }
     .chip:hover { border-color: var(--accent); }
-    .chip.selected {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
+    .chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 
-    /* MODALITÀ COPPIA */
-    .couple-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
+    .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .room-code-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(232, 74, 39, 0.14);
-      border: 1px solid var(--accent);
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      font-size: 1.05rem;
-      color: var(--text);
-      margin-bottom: 14px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(232, 74, 39, 0.14); border: 1px solid var(--accent);
+      padding: 8px 16px; border-radius: 99px; font-weight: 700; letter-spacing: 0.15em;
+      font-size: 1.05rem; color: var(--text); margin-bottom: 14px; cursor: pointer;
     }
 
     .couple-stage { max-width: 440px; margin: 0 auto; text-align: center; }
-
     .swipe-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      text-align: left;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6); text-align: left;
     }
-
     .swipe-poster { position: relative; height: 400px; background: #1a1717; }
     .swipe-poster img { width: 100%; height: 100%; object-fit: cover; }
     .swipe-gradient { position: absolute; inset: 0; background: linear-gradient(to top, var(--surface) 5%, transparent 55%); }
@@ -333,97 +201,59 @@
 
     .swipe-actions { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
     .swipe-btn {
-      width: 66px; height: 66px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 1.55rem;
-      cursor: pointer;
-      transition: transform 0.15s;
+      width: 66px; height: 66px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 1.55rem; cursor: pointer; transition: transform 0.15s;
     }
     .swipe-btn:hover { transform: scale(1.08); }
     .swipe-btn.like { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 22px var(--accent-glow); }
 
     .match-banner {
       background: linear-gradient(135deg, rgba(232, 74, 39, 0.25), rgba(20, 18, 18, 0.95));
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-      text-align: left;
+      border: 1px solid var(--accent); border-radius: 16px; padding: 16px; margin-bottom: 18px; text-align: left;
     }
 
-    /* MODAL DETTAGLIO */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.84);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      max-width: 780px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative;
     }
-
     .modal-hero { height: 230px; background-size: cover; background-position: center; position: relative; }
     .modal-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface), rgba(11,10,10,0.2)); }
-
     .modal-close {
-      position: absolute; top: 14px; right: 14px; z-index: 5;
-      background: rgba(11,10,10,0.75); color: #fff;
-      border: 1px solid var(--border);
-      width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+      position: absolute; top: 14px; right: 14px; z-index: 5; background: rgba(11,10,10,0.75);
+      color: #fff; border: 1px solid var(--border); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
     }
-
     .modal-content { padding: 0 24px 26px; margin-top: -46px; position: relative; z-index: 2; }
 
     .provider-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--bg); border: 1px solid var(--border);
-      padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; margin: 4px 6px 4px 0;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--bg);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; margin: 4px 6px 4px 0;
     }
     .provider-pill img { width: 20px; height: 20px; border-radius: 4px; }
 
     .rate-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
     .rate-btn {
-      flex: 1; min-width: 105px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+      flex: 1; min-width: 105px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
     }
     .rate-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .trailer-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 12px; margin-top: 16px; }
 
-    /* MOBILE NAV */
     .mobile-nav {
-      display: none;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(14, 12, 12, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      z-index: 60;
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      justify-content: space-around;
+      display: none; position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(14, 12, 12, 0.96); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border); z-index: 60;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); justify-content: space-around;
     }
     .mobile-nav button {
-      background: none; border: none; color: var(--muted);
-      font-size: 0.72rem; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
+      background: none; border: none; color: var(--muted); font-size: 0.72rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
     }
     .mobile-nav button.active { color: var(--accent-2); font-weight: 700; }
 
@@ -443,7 +273,6 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchTab('explore')">
-        <!-- LOGO PROPOSTA 1: Diaframma Boutique Noir -->
         <svg width="42" height="42" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
           <rect width="512" height="512" rx="112" fill="#0B0A0A"/>
           <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#E84A27" stroke-width="16" stroke-opacity="0.4"/>
@@ -566,7 +395,7 @@
       <div id="sommelier-grid" class="movie-grid"></div>
     </section>
 
-    <!-- TAB 3: MODALITÀ COPPIA (2 TELEFONI CON CODICE STANZA) -->
+    <!-- TAB 3: MODALITÀ COPPIA -->
     <section id="tab-couple" class="tab-section">
       <div id="couple-setup" class="couple-grid">
         <div class="sommelier-panel" style="margin-bottom:0;">
@@ -616,24 +445,41 @@
           <h2 class="serif">La tua Libreria</h2>
           <p style="color:var(--muted);font-size:0.9rem;" id="lib-stats">Caricamento storico...</p>
         </div>
-        <button class="btn-primary" onclick="toggleCalibration()">Calibrazione Rapida</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="toggleCalibration()">Calibrazione Rapida</button>
+          <button class="btn-danger" onclick="resetLibrary()">🗑️ Svuota</button>
+        </div>
       </div>
 
       <div id="calibration-box" class="sommelier-panel" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
-          <h3 class="serif">Segna al volo i film già visti</h3>
+          <h3 class="serif">Calibrazione Rapida</h3>
           <button class="btn-ghost" style="padding:6px 12px;" onclick="toggleCalibration()">Chiudi</button>
         </div>
-        <div class="chip-row" style="margin-bottom:16px;" id="cal-genre-chips">
-          <button class="chip selected" onclick="setCalibrationGenre('', this)">Tutti i generi</button>
-          <button class="chip" onclick="setCalibrationGenre('53', this)">Thriller</button>
-          <button class="chip" onclick="setCalibrationGenre('18', this)">Dramma</button>
-          <button class="chip" onclick="setCalibrationGenre('28', this)">Azione</button>
-          <button class="chip" onclick="setCalibrationGenre('878', this)">Sci-Fi</button>
-          <button class="chip" onclick="setCalibrationGenre('35', this)">Commedia</button>
-          <button class="chip" onclick="setCalibrationGenre('27', this)">Horror</button>
-          <button class="chip" onclick="setCalibrationGenre('80', this)">Crime</button>
+
+        <div style="margin-bottom:14px;">
+          <span class="q-label" style="margin-bottom:6px;">Segna come visto da:</span>
+          <div class="chip-row" id="cal-who-chips">
+            <button class="chip selected" onclick="setCalibrationWho('both', this)">👫 Insieme</button>
+            <button class="chip" onclick="setCalibrationWho('me', this)">👤 Solo io</button>
+            <button class="chip" onclick="setCalibrationWho('her', this)">👩 Solo lei</button>
+          </div>
         </div>
+
+        <div style="margin-bottom:16px;">
+          <span class="q-label" style="margin-bottom:6px;">Filtra per genere:</span>
+          <div class="chip-row" id="cal-genre-chips">
+            <button class="chip selected" onclick="setCalibrationGenre('', this)">Tutti i generi</button>
+            <button class="chip" onclick="setCalibrationGenre('53', this)">Thriller</button>
+            <button class="chip" onclick="setCalibrationGenre('18', this)">Dramma</button>
+            <button class="chip" onclick="setCalibrationGenre('28', this)">Azione</button>
+            <button class="chip" onclick="setCalibrationGenre('878', this)">Sci-Fi</button>
+            <button class="chip" onclick="setCalibrationGenre('35', this)">Commedia</button>
+            <button class="chip" onclick="setCalibrationGenre('27', this)">Horror</button>
+            <button class="chip" onclick="setCalibrationGenre('80', this)">Crime</button>
+          </div>
+        </div>
+
         <div id="calibration-grid" class="movie-grid"></div>
         <div style="text-align:center;margin-top:18px;">
           <button class="btn-ghost" id="btn-cal-more" onclick="loadMoreCalibration()">Carica altri 20 film</button>
@@ -658,7 +504,6 @@
     </section>
   </main>
 
-  <!-- MOBILE NAV -->
   <nav class="mobile-nav">
     <button class="active" data-tab="explore" onclick="switchTab('explore')"><span>🎬</span>Esplora</button>
     <button data-tab="sommelier" onclick="switchTab('sommelier')"><span>✨</span>Sommelier</button>
@@ -666,7 +511,6 @@
     <button data-tab="library" onclick="switchTab('library')"><span>📚</span>Libreria</button>
   </nav>
 
-  <!-- MODAL DETTAGLIO -->
   <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">✕</button>
@@ -675,7 +519,6 @@
   </div>
 
   <script>
-    // Registra Service Worker per PWA
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
@@ -687,12 +530,11 @@
     let SOMMELIER_EXCLUDED = [];
     let CAL_PAGE = 1;
     let CAL_GENRE = '';
+    let CAL_WHO = 'both';
     let MODAL_WHO = 'both';
 
-    // Stato Stanza Coppia (2 telefoni)
     let ROOM = { code: null, player: 1, deck: [], index: 0, matches: [], pollTimer: null };
 
-    // --- NAVIGAZIONE ---
     function switchTab(tab) {
       document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
@@ -724,7 +566,6 @@
       return [...document.querySelectorAll(`.chip-row[data-multi="${name}"] .chip.selected`)].map(c => c.dataset.val);
     }
 
-    // --- RENDER CARD ---
     function ratingBadge(r) {
       if (r === 'loved') return '🔥 Adorato';
       if (r === 'ok') return '👍 Visto';
@@ -748,8 +589,8 @@
       const who = r ? whoBadge(item.watched_by) : '';
       const poster = item.poster || item.poster_path || '';
       return `
-        <div class="movie-card" onclick="${isCalibration ? `quickMarkSeen('${key}', this)` : `openDetails('${item.media_type}', ${item.tmdb_id})`}">
-          <div class="poster-wrap">
+        <div class="movie-card" ${isCalibration ? '' : `onclick="openDetails('${item.media_type}', ${item.tmdb_id})"`}>
+          <div class="poster-wrap" ${isCalibration ? `onclick="openDetails('${item.media_type}', ${item.tmdb_id})"` : ''}>
             ${poster ? `<img src="${poster}" alt="" loading="lazy">` : ''}
             ${item.vote ? `<span class="badge-vote">★ ${item.vote}</span>` : ''}
             ${badge ? `<span class="badge-status">${badge}</span>` : ''}
@@ -759,7 +600,13 @@
             <div class="card-title">${escapeHtml(item.title)}</div>
             <div class="card-meta">${item.year || ''} · ${item.media_type === 'tv' ? 'Serie TV' : 'Film'}</div>
             ${item.ai_reason ? `<div class="card-reason">${escapeHtml(item.ai_reason)}</div>` : ''}
-            ${isCalibration ? `<div style="margin-top:6px;font-size:0.75rem;color:var(--accent-2);font-weight:700;">Tap = Già visto 👍</div>` : ''}
+            ${isCalibration ? `
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','loved',this)" title="Adorato">🔥</button>
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','ok',this)" title="Visto Ok">👍</button>
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','disliked',this)" title="Bocciato">👎</button>
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
@@ -838,7 +685,7 @@
       document.getElementById('trending-wrap').style.display = 'block';
     }
 
-    // --- SOMMELIER AI + "DAMMENE ALTRI 5" ---
+    // --- SOMMELIER AI ---
     async function runSommelier(isMore = false) {
       if (!isMore) SOMMELIER_EXCLUDED = [];
       const btn = document.getElementById('btn-sommelier');
@@ -871,7 +718,7 @@
       }
     }
 
-    // --- DETTAGLI + PROFILO DOPPIO ---
+    // --- DETTAGLI ---
     async function openDetails(mediaType, tmdbId) {
       const modal = document.getElementById('detail-modal');
       const inner = document.getElementById('modal-inner');
@@ -965,7 +812,7 @@
       if (document.getElementById('tab-library').classList.contains('active')) loadLibrary();
     }
 
-    // --- MODALITÀ COPPIA SU 2 TELEFONI ---
+    // --- MODALITÀ COPPIA ---
     async function createCoupleRoom() {
       const btn = document.getElementById('btn-couple-create');
       btn.disabled = true; btn.textContent = 'Genero la stanza...';
@@ -1120,7 +967,7 @@
       document.getElementById('couple-setup').style.display = 'grid';
     }
 
-    // --- LIBRERIA & CALIBRAZIONE INFINITA ---
+    // --- LIBRERIA, RESET & CALIBRAZIONE ---
     async function loadLibrary() {
       const res = await fetch('/api/library');
       const data = await res.json();
@@ -1129,6 +976,16 @@
       const watchCount = LIBRARY_ITEMS.filter(x => x.rating === 'watchlist').length;
       document.getElementById('lib-stats').textContent = `${seenCount} titoli già visti · ${watchCount} in lista da vedere`;
       renderFilteredLibrary();
+    }
+
+    async function resetLibrary() {
+      if (!confirm('Vuoi davvero svuotare tutta la tua libreria (visti e lista da vedere)?')) return;
+      await fetch('/api/library/reset', { method: 'POST' });
+      await loadLibrary();
+      if (document.getElementById('calibration-box').style.display === 'block') {
+        CAL_PAGE = 1;
+        await fetchCalibrationPage(false);
+      }
     }
 
     function filterLibrary(filter, btn) {
@@ -1160,6 +1017,12 @@
       await fetchCalibrationPage(false);
     }
 
+    function setCalibrationWho(who, btn) {
+      CAL_WHO = who;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
     async function setCalibrationGenre(genre, btn) {
       CAL_GENRE = genre;
       CAL_PAGE = 1;
@@ -1186,14 +1049,16 @@
       }
     }
 
-    async function quickMarkSeen(key, cardEl) {
-      await saveRating(key, 'ok', null, 'both');
-      cardEl.style.opacity = '0.22';
-      cardEl.style.pointerEvents = 'none';
+    async function quickMarkSeen(key, rating, btnEl) {
+      const cardEl = btnEl.closest('.movie-card');
+      await saveRating(key, rating, null, CAL_WHO);
+      if (cardEl) {
+        cardEl.style.opacity = '0.22';
+        cardEl.style.pointerEvents = 'none';
+      }
       loadLibrary();
     }
 
-    // Avvio
     loadTrending('all');
   </script>
 </body>
