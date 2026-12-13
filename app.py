@@ -331,4 +331,257 @@ def api_details(media_type, tmdb_id):
             seasons = details.get("number_of_seasons")
             item["runtime"] = f"{seasons} stagion{'e' if seasons == 1 else 'i'}" if seasons else "Serie TV"
 
-        cast = details.get("credits", {}).get("cast",
+        cast = details.get("credits", {}).get("cast", [])[:5]
+        item["cast"] = [c["name"] for c in cast]
+
+        videos = details.get("videos", {}).get("results", [])
+        trailer = next((v for v in videos if v.get("site") == "YouTube" and v.get("type") == "Trailer"), None)
+        if not trailer:
+            en_vids = tmdb_get(f"/{media_type}/{tmdb_id}/videos", {"language": "en-US"}).get("results", [])
+            trailer = next((v for v in en_vids if v.get("site") == "YouTube" and v.get("type") == "Trailer"), None)
+        item["trailer_key"] = trailer["key"] if trailer else None
+
+        it_providers = details.get("watch/providers", {}).get("results", {}).get("IT", {})
+        flatrate = it_providers.get("flatrate", [])
+        item["providers"] = [
+            {
+                "name": p["provider_name"],
+                "logo": f"https://image.tmdb.org/t/p/w92{p['logo_path']}" if p.get("logo_path") else ""
+            }
+            for p in flatrate
+        ]
+
+        watched_map, _ = get_watched_map()
+        key = f"{media_type}_{tmdb_id}"
+        item["user_rating"] = watched_map[key]["rating"] if key in watched_map else None
+        item["watched_by"] = watched_map[key]["watched_by"] if key in watched_map else "both"
+        return jsonify(item)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/sommelier", methods=["POST"])
+def api_sommelier():
+    body = request.json or {}
+    media_type = body.get("media_type", "movie")
+    mood = body.get("mood", "Sorprendimi")
+    duration = body.get("duration", "Qualsiasi")
+    platforms = body.get("platforms", [])
+    viewer = body.get("viewer", "both")
+    exclude_titles = body.get("exclude_titles", [])
+
+    try:
+        watched_map, rows = get_watched_map()
+        taste_ctx = build_user_taste_context(rows, viewer=viewer, exclude_titles=exclude_titles)
+        type_label = "film" if media_type == "movie" else "serie TV"
+        plat_str = ", ".join(platforms) if platforms else "Qualsiasi piattaforma in Italia"
+        viewer_label = {"both": "In coppia (entrambi)", "me": "Da solo (lui)", "her": "Da sola (lei)"}.get(viewer, "In coppia")
+
+        prompt = f"""
+Sei il Sommelier cinematografico d'essai di 'Nichia Cinematic!'.
+Consiglia esattamente 7 {type_label} di alta qualità (punta a chicche memorabili e ben scritte, evitando titoli banali se già noti).
+Parametri della serata:
+- Tipo: {type_label}
+- Chi guarda: {viewer_label}
+- Mood richiesto: {mood}
+- Durata/Impegno: {duration}
+- Piattaforme preferite in Italia: {plat_str}
+
+{taste_ctx}
+
+Rispondi SOLO con un array JSON valido di oggetti con queste chiavi esatte:
+- "title": titolo preciso (per trovarlo su TMDB)
+- "year": anno di uscita (numero intero)
+- "media_type": "{media_type}"
+- "reason": 1-2 frasi brevi, calde e incisive in italiano che spiegano perché è perfetto stasera (senza spoiler).
+"""
+        ai_recs = ask_gemini_json(prompt)
+        items = resolve_ai_recommendations(ai_recs, watched_map, viewer=viewer, exclude_titles=exclude_titles)
+        return jsonify({"items": items[:5]})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/vibe", methods=["POST"])
+def api_vibe():
+    body = request.json or {}
+    vibe_text = (body.get("vibe") or "").strip()
+    if not vibe_text:
+        return jsonify({"error": "Scrivi almeno un'idea o un'atmosfera!"}), 400
+    try:
+        watched_map, rows = get_watched_map()
+        taste_ctx = build_user_taste_context(rows, viewer="both")
+
+        prompt = f"""
+Sei il curatore cinematografico di 'Nichia Cinematic!'.
+L'utente cerca film o serie TV con questo preciso vibe/richiesta:
+"{vibe_text}"
+
+{taste_ctx}
+
+Suggerisci 8 titoli (film o serie TV) che centrino al 100% questa atmosfera. Non consigliare titoli nella lista nera.
+Rispondi SOLO con un array JSON valido di oggetti con queste chiavi esatte:
+- "title": titolo preciso
+- "year": anno di uscita (intero)
+- "media_type": "movie" oppure "tv"
+- "reason": 1-2 frasi brevi in italiano sul perché rispecchia esattamente il vibe richiesto.
+"""
+        ai_recs = ask_gemini_json(prompt)
+        items = resolve_ai_recommendations(ai_recs, watched_map, viewer="both")
+        return jsonify({"items": items[:6]})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# --- MODALITÀ COPPIA SU 2 TELEFONI (STANZE CON CODICE) ---
+@app.route("/api/couple/create", methods=["POST"])
+def api_couple_create():
+    body = request.json or {}
+    mood = body.get("mood", "Thriller e mistero avvincente")
+    media_type = body.get("media_type", "movie")
+    try:
+        watched_map, rows = get_watched_map()
+        taste_ctx = build_user_taste_context(rows, viewer="both")
+        type_label = "film" if media_type == "movie" else "serie TV"
+
+        prompt = f"""
+Genera una selezione di 14 {type_label} perfetti per una serata in coppia con mood: "{mood}".
+Bilancia grandi titoli coinvolgenti e chicche meno scontate, tutti con ottimo gradimento.
+{taste_ctx}
+
+Rispondi SOLO con un array JSON valido di oggetti:
+- "title": titolo preciso
+- "year": anno (intero)
+- "media_type": "{media_type}"
+- "reason": una frase flash (max 15 parole) stile pitch da cinema.
+"""
+        ai_recs = ask_gemini_json(prompt)
+        deck = resolve_ai_recommendations(ai_recs, watched_map, viewer="both")[:10]
+        if not deck:
+            return jsonify({"error": "Non sono riuscito a creare il mazzo, riprova!"}), 500
+
+        code = str(random.randint(1000, 9999))
+        db_execute("""
+            INSERT INTO couple_rooms (code, deck_json, p1_likes, p2_likes)
+            VALUES (?, ?, '[]', '[]')
+            ON CONFLICT(code) DO UPDATE SET
+                deck_json = excluded.deck_json,
+                p1_likes = '[]',
+                p2_likes = '[]'
+        """, (code, json.dumps(deck)))
+
+        return jsonify({"code": code, "deck": deck})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/couple/room/<code>", methods=["GET"])
+def api_couple_room(code):
+    code = code.strip()
+    row = db_execute("SELECT * FROM couple_rooms WHERE code = ?", (code,), fetch="one")
+    if not row:
+        return jsonify({"error": "Stanza non trovata. Controlla il codice!"}), 404
+    deck = json.loads(row["deck_json"])
+    p1 = json.loads(row["p1_likes"] or "[]")
+    p2 = json.loads(row["p2_likes"] or "[]")
+    match_ids = set(p1) & set(p2)
+    matches = [item for item in deck if item["tmdb_id"] in match_ids]
+    return jsonify({
+        "code": code,
+        "deck": deck,
+        "p1_count": len(p1),
+        "p2_count": len(p2),
+        "matches": matches
+    })
+
+
+@app.route("/api/couple/swipe", methods=["POST"])
+def api_couple_swipe():
+    b = request.json or {}
+    code = str(b.get("code", "")).strip()
+    player = int(b.get("player", 1))
+    tmdb_id = int(b.get("tmdb_id", 0))
+    liked = bool(b.get("liked", False))
+
+    row = db_execute("SELECT * FROM couple_rooms WHERE code = ?", (code,), fetch="one")
+    if not row:
+        return jsonify({"error": "Stanza non trovata"}), 404
+
+    p1 = json.loads(row["p1_likes"] or "[]")
+    p2 = json.loads(row["p2_likes"] or "[]")
+
+    if liked and tmdb_id:
+        if player == 1 and tmdb_id not in p1:
+            p1.append(tmdb_id)
+            db_execute("UPDATE couple_rooms SET p1_likes = ? WHERE code = ?", (json.dumps(p1), code))
+        elif player == 2 and tmdb_id not in p2:
+            p2.append(tmdb_id)
+            db_execute("UPDATE couple_rooms SET p2_likes = ? WHERE code = ?", (json.dumps(p2), code))
+
+    deck = json.loads(row["deck_json"])
+    match_ids = set(p1) & set(p2)
+    matches = [item for item in deck if item["tmdb_id"] in match_ids]
+    return jsonify({"matches": matches})
+
+
+# --- CALIBRAZIONE INFINITA + GENERE ---
+@app.route("/api/calibration")
+def api_calibration():
+    try:
+        watched_map, _ = get_watched_map()
+        page = int(request.args.get("page", 1))
+        genre = request.args.get("genre", "").strip()
+        params = {"page": page, "sort_by": "vote_count.desc"}
+        if genre:
+            params["with_genres"] = genre
+        movies = tmdb_get("/discover/movie", params).get("results", [])
+        combined = []
+        for m in movies:
+            item = format_tmdb_item(m, forced_type="movie")
+            if f"movie_{item['tmdb_id']}" not in watched_map and item["poster"]:
+                combined.append(item)
+        return jsonify({"items": combined, "page": page})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# --- LIBRERIA ---
+@app.route("/api/library", methods=["GET"])
+def api_library_get():
+    _, rows = get_watched_map()
+    return jsonify({"items": rows})
+
+
+@app.route("/api/library", methods=["POST"])
+def api_library_save():
+    b = request.json or {}
+    tmdb_id = b.get("tmdb_id")
+    media_type = b.get("media_type")
+    title = b.get("title")
+    poster = b.get("poster", "")
+    year = str(b.get("year", ""))
+    rating = b.get("rating")  # loved, ok, disliked, watchlist, remove
+    watched_by = b.get("watched_by", "both")  # both, me, her
+
+    if not tmdb_id or not media_type:
+        return jsonify({"error": "Dati mancanti"}), 400
+
+    if rating == "remove":
+        db_execute("DELETE FROM watched WHERE tmdb_id = ? AND media_type = ?", (tmdb_id, media_type))
+        return jsonify({"status": "removed"})
+
+    db_execute("""
+        INSERT INTO watched (tmdb_id, media_type, title, poster_path, year, rating, watched_by)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(tmdb_id, media_type) DO UPDATE SET
+            rating = excluded.rating,
+            watched_by = excluded.watched_by,
+            title = excluded.title,
+            poster_path = excluded.poster_path
+    """, (tmdb_id, media_type, title, poster, year, rating, watched_by))
+    return jsonify({"status": "saved", "rating": rating, "watched_by": watched_by})
+
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=True)
