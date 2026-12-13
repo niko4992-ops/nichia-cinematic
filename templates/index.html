@@ -2,8 +2,15 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nichia Cinematic! — Boutique Noir</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nichia Cinematic!</title>
+  <meta name="theme-color" content="#0B0A0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nichia!" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -30,10 +37,11 @@
       font-family: 'DM Sans', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Grana pellicola sottile stile Boutique Noir */
+    /* Grana pellicola Boutique Noir */
     body::before {
       content: "";
       position: fixed;
@@ -51,10 +59,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 10, 10, 0.86);
+      background: rgba(11, 10, 10, 0.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 20px;
     }
 
     .header-inner {
@@ -90,10 +98,7 @@
       font-weight: 700;
     }
 
-    .desktop-nav {
-      display: flex;
-      gap: 8px;
-    }
+    .desktop-nav { display: flex; gap: 8px; }
 
     .nav-btn {
       background: transparent;
@@ -106,7 +111,6 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
     .nav-btn.active {
       color: var(--text);
@@ -114,54 +118,43 @@
       border-color: rgba(232, 74, 39, 0.45);
     }
 
-    /* MAIN CONTAINER */
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
+    /* MAIN */
+    main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
 
-    .tab-section { display: none; animation: fadeIn 0.25s ease; }
+    .tab-section { display: none; animation: fadeIn 0.22s ease; }
     .tab-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* VIBE HERO */
-    .vibe-box {
-      background: radial-gradient(circle at top right, rgba(232, 74, 39, 0.18), transparent 55%), var(--surface);
+    .vibe-box, .sommelier-panel {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 30px;
+      padding: 26px;
+      margin-bottom: 26px;
     }
 
-    .vibe-box h2 {
-      font-size: 1.85rem;
-      margin-bottom: 8px;
-      font-weight: 600;
+    .vibe-box {
+      background: radial-gradient(circle at top right, rgba(232, 74, 39, 0.18), transparent 55%), var(--surface);
     }
 
+    .vibe-box h2 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 600; }
     .vibe-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
 
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .input-noir {
       flex: 1;
-      min-width: 240px;
+      min-width: 220px;
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 12px;
       font-size: 0.95rem;
       font-family: inherit;
       outline: none;
       transition: border 0.2s;
     }
-
     .input-noir:focus { border-color: var(--accent); }
 
     .btn-primary {
@@ -176,8 +169,7 @@
       transition: transform 0.15s, box-shadow 0.2s;
       box-shadow: 0 6px 20px var(--accent-glow);
     }
-
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 26px var(--accent-glow); }
+    .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-ghost {
@@ -190,21 +182,18 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
     .btn-ghost:hover { border-color: var(--accent); }
 
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 26px 0 16px;
+      margin: 24px 0 16px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .section-head h3 { font-size: 1.35rem; }
-
-    /* GRIGLIA LOCANDINE */
+    /* GRIGLIA */
     .movie-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -222,7 +211,6 @@
       flex-direction: column;
       position: relative;
     }
-
     .movie-card:hover { transform: translateY(-4px); border-color: rgba(232, 74, 39, 0.5); }
 
     .poster-wrap {
@@ -231,22 +219,14 @@
       background: #1a1717;
       overflow: hidden;
     }
-
-    .poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .badge-vote {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 8px; right: 8px;
       background: rgba(11, 10, 10, 0.85);
-      backdrop-filter: blur(6px);
       color: var(--gold);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 8px;
@@ -255,14 +235,24 @@
 
     .badge-status {
       position: absolute;
-      top: 8px;
-      left: 8px;
+      top: 8px; left: 8px;
       background: var(--accent);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 8px;
+    }
+
+    .badge-who {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      background: rgba(11, 10, 10, 0.82);
+      color: var(--text);
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -279,26 +269,18 @@
       line-height: 1.35;
     }
 
-    /* SOMMELIER FORM */
-    .sommelier-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 26px;
-    }
-
-    .q-group { margin-bottom: 20px; }
-    .q-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px; display: block; font-weight: 700; }
+    /* FORM & CHIPS */
+    .q-group { margin-bottom: 18px; }
+    .q-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 9px; display: block; font-weight: 700; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 99px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.15s;
     }
@@ -311,11 +293,29 @@
     }
 
     /* MODALITÀ COPPIA */
-    .couple-stage {
-      max-width: 440px;
-      margin: 0 auto;
-      text-align: center;
+    .couple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
+
+    .room-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(232, 74, 39, 0.14);
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .couple-stage { max-width: 440px; margin: 0 auto; text-align: center; }
 
     .swipe-card {
       background: var(--surface);
@@ -326,43 +326,39 @@
       text-align: left;
     }
 
-    .swipe-poster {
-      position: relative;
-      height: 410px;
-      background: #1a1717;
-    }
+    .swipe-poster { position: relative; height: 400px; background: #1a1717; }
     .swipe-poster img { width: 100%; height: 100%; object-fit: cover; }
-    .swipe-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--surface) 5%, transparent 55%);
-    }
-    .swipe-info { padding: 18px 22px 22px; }
-    .swipe-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 18px;
-    }
+    .swipe-gradient { position: absolute; inset: 0; background: linear-gradient(to top, var(--surface) 5%, transparent 55%); }
+    .swipe-info { padding: 16px 20px 20px; }
+
+    .swipe-actions { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
     .swipe-btn {
-      width: 64px;
-      height: 64px;
+      width: 66px; height: 66px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
+      transition: transform 0.15s;
     }
     .swipe-btn:hover { transform: scale(1.08); }
-    .swipe-btn.like { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 20px var(--accent-glow); }
+    .swipe-btn.like { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 22px var(--accent-glow); }
+
+    .match-banner {
+      background: linear-gradient(135deg, rgba(232, 74, 39, 0.25), rgba(20, 18, 18, 0.95));
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
 
     /* MODAL DETTAGLIO */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.82);
+      background: rgba(0,0,0,0.84);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -383,119 +379,62 @@
       position: relative;
     }
 
-    .modal-hero {
-      height: 240px;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-    }
-    .modal-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--surface), rgba(11,10,10,0.2));
-    }
+    .modal-hero { height: 230px; background-size: cover; background-position: center; position: relative; }
+    .modal-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface), rgba(11,10,10,0.2)); }
 
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 5;
-      background: rgba(11,10,10,0.75);
-      color: #fff;
+      position: absolute; top: 14px; right: 14px; z-index: 5;
+      background: rgba(11,10,10,0.75); color: #fff;
       border: 1px solid var(--border);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.1rem;
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
     }
 
-    .modal-content { padding: 0 24px 26px; margin-top: -50px; position: relative; z-index: 2; }
+    .modal-content { padding: 0 24px 26px; margin-top: -46px; position: relative; z-index: 2; }
 
     .provider-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      margin: 4px 6px 4px 0;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; margin: 4px 6px 4px 0;
     }
     .provider-pill img { width: 20px; height: 20px; border-radius: 4px; }
 
-    .rate-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0;
-    }
+    .rate-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
     .rate-btn {
-      flex: 1;
-      min-width: 110px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
+      flex: 1; min-width: 105px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
     }
     .rate-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .trailer-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: none;
-      border-radius: 12px;
-      margin-top: 16px;
-    }
+    .trailer-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 12px; margin-top: 16px; }
 
-    /* BOTTOM NAV MOBILE */
+    /* MOBILE NAV */
     .mobile-nav {
       display: none;
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(14, 12, 12, 0.95);
+      bottom: 0; left: 0; right: 0;
+      background: rgba(14, 12, 12, 0.96);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       z-index: 60;
-      padding: 8px 6px;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
       justify-content: space-around;
     }
-
     .mobile-nav button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.72rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 4px 10px;
+      background: none; border: none; color: var(--muted);
+      font-size: 0.72rem; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; padding: 4px 10px;
     }
     .mobile-nav button.active { color: var(--accent-2); font-weight: 700; }
 
-    .loader {
-      text-align: center;
-      padding: 36px;
-      color: var(--muted);
-      font-style: italic;
-    }
+    .loader { text-align: center; padding: 34px; color: var(--muted); font-style: italic; grid-column: 1 / -1; }
 
     @media (max-width: 768px) {
       .desktop-nav { display: none; }
       .mobile-nav { display: flex; }
       .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .vibe-box { padding: 20px; }
-      .vibe-box h2 { font-size: 1.45rem; }
+      .vibe-box, .sommelier-panel { padding: 18px; }
+      .vibe-box h2 { font-size: 1.42rem; }
     }
   </style>
 </head>
@@ -504,12 +443,14 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchTab('explore')">
-        <!-- LOGO SVG: L'Occhio del Proiettore (Boutique Noir) -->
-        <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="44" height="44" rx="12" fill="#E84A27"/>
-          <circle cx="22" cy="22" r="14" stroke="#0B0A0A" stroke-width="2.5"/>
-          <path d="M16 29V15L28 29V15" stroke="#F3EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="33" cy="11" r="2.5" fill="#F3EFE6"/>
+        <!-- LOGO PROPOSTA 1: Diaframma Boutique Noir -->
+        <svg width="42" height="42" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <rect width="512" height="512" rx="112" fill="#0B0A0A"/>
+          <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#E84A27" stroke-width="16" stroke-opacity="0.4"/>
+          <circle cx="256" cy="256" r="168" fill="none" stroke="#E84A27" stroke-width="20"/>
+          <circle cx="256" cy="256" r="136" fill="none" stroke="#F3EFE6" stroke-width="5" stroke-opacity="0.25" stroke-dasharray="14 10"/>
+          <path d="M188 336V176L324 336V176" fill="none" stroke="#F3EFE6" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="372" cy="140" r="24" fill="#E84A27"/>
         </svg>
         <div class="brand-text">
           <h1>Nichia</h1>
@@ -533,7 +474,7 @@
         <h2 class="serif">Che atmosfera cercate stasera?</h2>
         <p>Descrivi un vibe libero all'AI oppure cerca un titolo specifico su TMDB.</p>
         <div class="search-row">
-          <input id="vibe-input" class="input-noir" placeholder="Es: thriller psicologico in un posto isolato con colpo di scena finale..." />
+          <input id="vibe-input" class="input-noir" placeholder="Es: thriller psicologico in un posto isolato con colpo di scena finale..." onkeydown="if(event.key==='Enter') runVibeSearch()" />
           <button class="btn-primary" id="btn-vibe" onclick="runVibeSearch()">Chiedi all'AI</button>
           <button class="btn-ghost" onclick="runTmdbSearch()">Cerca Titolo</button>
         </div>
@@ -564,7 +505,7 @@
     <section id="tab-sommelier" class="tab-section">
       <div class="sommelier-panel">
         <h2 class="serif" style="margin-bottom:6px;">Il Sommelier AI</h2>
-        <p style="color:var(--muted);margin-bottom:22px;font-size:0.92rem;">Rispondi al volo: escluderò automaticamente tutto ciò che hai già segnato come visto.</p>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:0.92rem;">Rispondi al volo: escluderò automaticamente i titoli già visti in base a chi guarda stasera.</p>
 
         <div class="q-group">
           <span class="q-label">1. Cosa guardiamo?</span>
@@ -575,7 +516,16 @@
         </div>
 
         <div class="q-group">
-          <span class="q-label">2. Mood della serata</span>
+          <span class="q-label">2. Chi guarda stasera?</span>
+          <div class="chip-row" data-single="viewer">
+            <button class="chip selected" data-val="both">👫 Insieme</button>
+            <button class="chip" data-val="me">👤 Solo io</button>
+            <button class="chip" data-val="her">👩 Solo lei</button>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <span class="q-label">3. Mood della serata</span>
           <div class="chip-row" data-single="mood">
             <button class="chip selected" data-val="Thriller teso e colpo di scena">Thriller & Colpi di scena</button>
             <button class="chip" data-val="Dramma intenso e profondo stile d'essai">Dramma intenso</button>
@@ -587,7 +537,7 @@
         </div>
 
         <div class="q-group">
-          <span class="q-label">3. Tempo a disposizione</span>
+          <span class="q-label">4. Tempo a disposizione</span>
           <div class="chip-row" data-single="duration">
             <button class="chip selected" data-val="Sotto i 105 minuti, ritmo serrato">Veloce (&lt; 105 min)</button>
             <button class="chip" data-val="Durata standard 2 ore">Standard (~2h)</button>
@@ -596,7 +546,7 @@
         </div>
 
         <div class="q-group">
-          <span class="q-label">4. Piattaforme (opzionale, selezione multipla)</span>
+          <span class="q-label">5. Piattaforme (opzionale)</span>
           <div class="chip-row" data-multi="platforms">
             <button class="chip" data-val="Netflix">Netflix</button>
             <button class="chip" data-val="Amazon Prime Video">Prime Video</button>
@@ -607,29 +557,53 @@
           </div>
         </div>
 
-        <button class="btn-primary" id="btn-sommelier" onclick="runSommelier()">Trova 5 titoli perfetti</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-primary" id="btn-sommelier" onclick="runSommelier(false)">Trova 5 titoli perfetti</button>
+          <button class="btn-ghost" id="btn-sommelier-more" style="display:none;" onclick="runSommelier(true)">↻ Non mi convincono, dammene altri 5</button>
+        </div>
       </div>
 
       <div id="sommelier-grid" class="movie-grid"></div>
     </section>
 
-    <!-- TAB 3: MODALITÀ COPPIA -->
+    <!-- TAB 3: MODALITÀ COPPIA (2 TELEFONI CON CODICE STANZA) -->
     <section id="tab-couple" class="tab-section">
-      <div id="couple-setup" class="sommelier-panel" style="max-width:600px;margin:0 auto;">
-        <h2 class="serif" style="margin-bottom:8px;">Modalità Coppia (Match!)</h2>
-        <p style="color:var(--muted);margin-bottom:20px;font-size:0.92rem;">
-          Prima fai swipe tu sui 10 titoli proposti, poi passi il telefono alla tua ragazza. Appena piace lo stesso film a entrambi, scatta il Match!
-        </p>
-        <div class="q-group">
-          <span class="q-label">Mood del mazzo</span>
-          <div class="chip-row" data-single="couple_mood">
-            <button class="chip selected" data-val="Thriller e mistero avvincente">Thriller</button>
-            <button class="chip" data-val="Dramma emozionante e umano">Dramma</button>
-            <button class="chip" data-val="Commedia brillante o crime ironico">Brillante / Crime</button>
-            <button class="chip" data-val="Mix di grandi chicche sorprendenti">Sorprendici</button>
+      <div id="couple-setup" class="couple-grid">
+        <div class="sommelier-panel" style="margin-bottom:0;">
+          <h2 class="serif" style="margin-bottom:8px;">Crea una Stanza</h2>
+          <p style="color:var(--muted);margin-bottom:18px;font-size:0.9rem;">
+            Genera un mazzo e ricevi un codice a 4 cifre da dare alla tua ragazza: farete swipe dai vostri due telefoni in tempo reale!
+          </p>
+          <div class="q-group">
+            <span class="q-label">Tipo</span>
+            <div class="chip-row" data-single="couple_type">
+              <button class="chip selected" data-val="movie">Film</button>
+              <button class="chip" data-val="tv">Serie TV</button>
+            </div>
           </div>
+          <div class="q-group">
+            <span class="q-label">Mood del mazzo</span>
+            <div class="chip-row" data-single="couple_mood">
+              <button class="chip selected" data-val="Thriller e mistero avvincente">Thriller</button>
+              <button class="chip" data-val="Dramma emozionante e umano">Dramma</button>
+              <button class="chip" data-val="Commedia brillante o crime ironico">Brillante / Crime</button>
+              <button class="chip" data-val="Mix di grandi chicche sorprendenti">Sorprendici</button>
+            </div>
+          </div>
+          <button class="btn-primary" id="btn-couple-create" onclick="createCoupleRoom()">Crea Stanza Coppia</button>
         </div>
-        <button class="btn-primary" id="btn-couple-start" onclick="startCoupleSession()">Crea Mazzo Coppia</button>
+
+        <div class="sommelier-panel" style="margin-bottom:0;">
+          <h2 class="serif" style="margin-bottom:8px;">Entra con Codice</h2>
+          <p style="color:var(--muted);margin-bottom:18px;font-size:0.9rem;">
+            Hai già il codice della stanza creato dall'altro telefono? Inseriscilo qui per iniziare lo swipe sincronizzato.
+          </p>
+          <div class="q-group">
+            <span class="q-label">Codice stanza (4 cifre)</span>
+            <input id="join-code-input" class="input-noir" type="tel" maxlength="4" placeholder="Es: 4821" style="width:100%;font-size:1.3rem;letter-spacing:0.25em;text-align:center;" />
+          </div>
+          <button class="btn-primary" id="btn-couple-join" onclick="joinCoupleRoom()" style="width:100%;">Entra nella Stanza</button>
+        </div>
       </div>
 
       <div id="couple-stage" class="couple-stage" style="display:none;"></div>
@@ -646,19 +620,38 @@
       </div>
 
       <div id="calibration-box" class="sommelier-panel" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h3 class="serif">Segna al volo i classici già visti</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+          <h3 class="serif">Segna al volo i film già visti</h3>
           <button class="btn-ghost" style="padding:6px 12px;" onclick="toggleCalibration()">Chiudi</button>
         </div>
+        <div class="chip-row" style="margin-bottom:16px;" id="cal-genre-chips">
+          <button class="chip selected" onclick="setCalibrationGenre('', this)">Tutti i generi</button>
+          <button class="chip" onclick="setCalibrationGenre('53', this)">Thriller</button>
+          <button class="chip" onclick="setCalibrationGenre('18', this)">Dramma</button>
+          <button class="chip" onclick="setCalibrationGenre('28', this)">Azione</button>
+          <button class="chip" onclick="setCalibrationGenre('878', this)">Sci-Fi</button>
+          <button class="chip" onclick="setCalibrationGenre('35', this)">Commedia</button>
+          <button class="chip" onclick="setCalibrationGenre('27', this)">Horror</button>
+          <button class="chip" onclick="setCalibrationGenre('80', this)">Crime</button>
+        </div>
         <div id="calibration-grid" class="movie-grid"></div>
+        <div style="text-align:center;margin-top:18px;">
+          <button class="btn-ghost" id="btn-cal-more" onclick="loadMoreCalibration()">Carica altri 20 film</button>
+        </div>
       </div>
 
-      <div class="chip-row" style="margin-bottom:18px;">
+      <div class="chip-row" style="margin-bottom:10px;">
         <button class="chip selected" onclick="filterLibrary('all', this)">Tutti</button>
         <button class="chip" onclick="filterLibrary('watchlist', this)">🔖 Da vedere</button>
         <button class="chip" onclick="filterLibrary('loved', this)">🔥 Adorati</button>
         <button class="chip" onclick="filterLibrary('ok', this)">👍 Ok</button>
         <button class="chip" onclick="filterLibrary('disliked', this)">👎 Bocciati</button>
+      </div>
+      <div class="chip-row" style="margin-bottom:18px;">
+        <button class="chip selected" onclick="filterLibraryWho('all', this)">Chiunque</button>
+        <button class="chip" onclick="filterLibraryWho('both', this)">👫 Insieme</button>
+        <button class="chip" onclick="filterLibraryWho('me', this)">👤 Solo io</button>
+        <button class="chip" onclick="filterLibraryWho('her', this)">👩 Solo lei</button>
       </div>
 
       <div id="library-grid" class="movie-grid"></div>
@@ -673,7 +666,7 @@
     <button data-tab="library" onclick="switchTab('library')"><span>📚</span>Libreria</button>
   </nav>
 
-  <!-- MODAL DETTAGLIO FILM -->
+  <!-- MODAL DETTAGLIO -->
   <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">✕</button>
@@ -682,12 +675,22 @@
   </div>
 
   <script>
+    // Registra Service Worker per PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
     const ITEM_CACHE = {};
     let LIBRARY_ITEMS = [];
     let CURRENT_LIB_FILTER = 'all';
+    let CURRENT_LIB_WHO = 'all';
+    let SOMMELIER_EXCLUDED = [];
+    let CAL_PAGE = 1;
+    let CAL_GENRE = '';
+    let MODAL_WHO = 'both';
 
-    // Gestione stato Modalità Coppia
-    let COUPLE = { deck: [], index: 0, player: 1, p1Likes: new Set(), matches: [] };
+    // Stato Stanza Coppia (2 telefoni)
+    let ROOM = { code: null, player: 1, deck: [], index: 0, matches: [], pollTimer: null };
 
     // --- NAVIGAZIONE ---
     function switchTab(tab) {
@@ -697,7 +700,6 @@
       if (tab === 'library') loadLibrary();
     }
 
-    // Gestione chip singoli e multipli
     document.querySelectorAll('.chip-row[data-single]').forEach(row => {
       row.addEventListener('click', e => {
         if (!e.target.classList.contains('chip')) return;
@@ -731,33 +733,47 @@
       return '';
     }
 
-    function renderGrid(containerId, items, isCalibration = false) {
+    function whoBadge(w) {
+      if (w === 'me') return '👤 Solo io';
+      if (w === 'her') return '👩 Solo lei';
+      if (w === 'both') return '👫 Insieme';
+      return '';
+    }
+
+    function cardHtml(item, isCalibration = false) {
+      const key = `${item.media_type}_${item.tmdb_id}`;
+      ITEM_CACHE[key] = item;
+      const r = item.user_rating || item.rating;
+      const badge = ratingBadge(r);
+      const who = r ? whoBadge(item.watched_by) : '';
+      const poster = item.poster || item.poster_path || '';
+      return `
+        <div class="movie-card" onclick="${isCalibration ? `quickMarkSeen('${key}', this)` : `openDetails('${item.media_type}', ${item.tmdb_id})`}">
+          <div class="poster-wrap">
+            ${poster ? `<img src="${poster}" alt="" loading="lazy">` : ''}
+            ${item.vote ? `<span class="badge-vote">★ ${item.vote}</span>` : ''}
+            ${badge ? `<span class="badge-status">${badge}</span>` : ''}
+            ${who ? `<span class="badge-who">${who}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(item.title)}</div>
+            <div class="card-meta">${item.year || ''} · ${item.media_type === 'tv' ? 'Serie TV' : 'Film'}</div>
+            ${item.ai_reason ? `<div class="card-reason">${escapeHtml(item.ai_reason)}</div>` : ''}
+            ${isCalibration ? `<div style="margin-top:6px;font-size:0.75rem;color:var(--accent-2);font-weight:700;">Tap = Già visto 👍</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid(containerId, items, isCalibration = false, append = false) {
       const el = document.getElementById(containerId);
-      if (!items || !items.length) {
+      if (!append && (!items || !items.length)) {
         el.innerHTML = '<div class="loader">Nessun titolo trovato.</div>';
         return;
       }
-      el.innerHTML = items.map(item => {
-        const key = `${item.media_type}_${item.tmdb_id}`;
-        ITEM_CACHE[key] = item;
-        const badge = ratingBadge(item.user_rating || item.rating);
-        const poster = item.poster || item.poster_path || '';
-        return `
-          <div class="movie-card" onclick="${isCalibration ? `quickMarkSeen('${key}', this)` : `openDetails('${item.media_type}', ${item.tmdb_id})`}">
-            <div class="poster-wrap">
-              ${poster ? `<img src="${poster}" alt="" loading="lazy">` : ''}
-              ${item.vote ? `<span class="badge-vote">★ ${item.vote}</span>` : ''}
-              ${badge ? `<span class="badge-status">${badge}</span>` : ''}
-            </div>
-            <div class="card-body">
-              <div class="card-title">${escapeHtml(item.title)}</div>
-              <div class="card-meta">${item.year || ''} · ${item.media_type === 'tv' ? 'Serie TV' : 'Film'}</div>
-              ${item.ai_reason ? `<div class="card-reason">${escapeHtml(item.ai_reason)}</div>` : ''}
-              ${isCalibration ? `<div style="margin-top:6px;font-size:0.75rem;color:var(--accent-2);font-weight:700;">Tap = Già visto 👍</div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+      const html = (items || []).map(i => cardHtml(i, isCalibration)).join('');
+      if (append) el.insertAdjacentHTML('beforeend', html);
+      else el.innerHTML = html;
     }
 
     function escapeHtml(s) {
@@ -785,7 +801,7 @@
       const vibe = document.getElementById('vibe-input').value.trim();
       if (!vibe) return;
       const btn = document.getElementById('btn-vibe');
-      btn.disabled = true; btn.textContent = 'Cerco le chicche...';
+      btn.disabled = true; btn.textContent = 'Cerco...';
       document.getElementById('trending-wrap').style.display = 'none';
       document.getElementById('explore-results-wrap').style.display = 'block';
       document.getElementById('explore-results-title').textContent = `Vibe: "${vibe}"`;
@@ -822,32 +838,40 @@
       document.getElementById('trending-wrap').style.display = 'block';
     }
 
-    // --- SOMMELIER AI ---
-    async function runSommelier() {
+    // --- SOMMELIER AI + "DAMMENE ALTRI 5" ---
+    async function runSommelier(isMore = false) {
+      if (!isMore) SOMMELIER_EXCLUDED = [];
       const btn = document.getElementById('btn-sommelier');
-      btn.disabled = true; btn.textContent = 'Seleziono i titoli...';
-      document.getElementById('sommelier-grid').innerHTML = '<div class="loader">Incrocio i tuoi gusti con la lista dei già visti...</div>';
+      const btnMore = document.getElementById('btn-sommelier-more');
+      btn.disabled = true; btnMore.disabled = true;
+      btn.textContent = 'Seleziono i titoli...';
+      document.getElementById('sommelier-grid').innerHTML = '<div class="loader">Incrocio gusti e lista dei già visti...</div>';
       try {
         const res = await fetch('/api/sommelier', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
             media_type: getSingleVal('media_type'),
+            viewer: getSingleVal('viewer'),
             mood: getSingleVal('mood'),
             duration: getSingleVal('duration'),
-            platforms: getMultiVals('platforms')
+            platforms: getMultiVals('platforms'),
+            exclude_titles: SOMMELIER_EXCLUDED
           })
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
+        (data.items || []).forEach(i => SOMMELIER_EXCLUDED.push(i.title));
         renderGrid('sommelier-grid', data.items);
+        btnMore.style.display = 'inline-block';
       } catch (err) {
         document.getElementById('sommelier-grid').innerHTML = `<div class="loader">Errore: ${escapeHtml(err.message)}</div>`;
       } finally {
-        btn.disabled = false; btn.textContent = 'Trova 5 titoli perfetti';
+        btn.disabled = false; btnMore.disabled = false;
+        btn.textContent = 'Trova 5 titoli perfetti';
       }
     }
 
-    // --- DETTAGLI + TRAILER + STREAMING ---
+    // --- DETTAGLI + PROFILO DOPPIO ---
     async function openDetails(mediaType, tmdbId) {
       const modal = document.getElementById('detail-modal');
       const inner = document.getElementById('modal-inner');
@@ -860,6 +884,7 @@
         if (d.error) throw new Error(d.error);
         const key = `${d.media_type}_${d.tmdb_id}`;
         ITEM_CACHE[key] = d;
+        MODAL_WHO = d.watched_by || 'both';
 
         const providersHtml = d.providers && d.providers.length
           ? d.providers.map(p => `<span class="provider-pill">${p.logo ? `<img src="${p.logo}">` : ''}${escapeHtml(p.name)}</span>`).join('')
@@ -868,9 +893,16 @@
         inner.innerHTML = `
           <div class="modal-hero" style="background-image:url('${d.backdrop || d.poster}')"></div>
           <div class="modal-content">
-            <h2 class="serif" style="font-size:1.8rem;margin-bottom:6px;">${escapeHtml(d.title)}</h2>
+            <h2 class="serif" style="font-size:1.75rem;margin-bottom:6px;">${escapeHtml(d.title)}</h2>
             <div style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
               ${d.year} · ${d.runtime} · ★ ${d.vote} · ${(d.genres || []).join(', ')}
+            </div>
+
+            <div class="q-label" style="margin-bottom:6px;">Chi l'ha visto?</div>
+            <div class="chip-row" id="modal-who-row">
+              <button class="chip ${MODAL_WHO==='both'?'selected':''}" onclick="setModalWho('both', this)">👫 Insieme</button>
+              <button class="chip ${MODAL_WHO==='me'?'selected':''}" onclick="setModalWho('me', this)">👤 Solo io</button>
+              <button class="chip ${MODAL_WHO==='her'?'selected':''}" onclick="setModalWho('her', this)">👩 Solo lei</button>
             </div>
 
             <div class="rate-bar">
@@ -897,14 +929,21 @@
       }
     }
 
+    function setModalWho(who, btn) {
+      MODAL_WHO = who;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
     function closeModal() {
       document.getElementById('detail-modal').classList.remove('open');
       document.getElementById('modal-inner').innerHTML = '';
     }
 
-    async function saveRating(key, rating, btnEl) {
+    async function saveRating(key, rating, btnEl, forcedWho = null) {
       const item = ITEM_CACHE[key];
       if (!item) return;
+      const who = forcedWho || MODAL_WHO || 'both';
       await fetch('/api/library', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -913,10 +952,12 @@
           title: item.title,
           poster: item.poster || item.poster_path || '',
           year: item.year,
-          rating: rating
+          rating: rating,
+          watched_by: who
         })
       });
       item.user_rating = rating === 'remove' ? null : rating;
+      item.watched_by = who;
       if (btnEl) {
         btnEl.parentElement.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
         if (rating !== 'remove') btnEl.classList.add('active');
@@ -924,67 +965,135 @@
       if (document.getElementById('tab-library').classList.contains('active')) loadLibrary();
     }
 
-    // --- MODALITÀ COPPIA ---
-    async function startCoupleSession() {
-      const btn = document.getElementById('btn-couple-start');
-      btn.disabled = true; btn.textContent = 'Creo il mazzo...';
+    // --- MODALITÀ COPPIA SU 2 TELEFONI ---
+    async function createCoupleRoom() {
+      const btn = document.getElementById('btn-couple-create');
+      btn.disabled = true; btn.textContent = 'Genero la stanza...';
       try {
-        const res = await fetch('/api/couple-deck', {
+        const res = await fetch('/api/couple/create', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ mood: getSingleVal('couple_mood'), media_type: 'movie' })
+          body: JSON.stringify({
+            mood: getSingleVal('couple_mood'),
+            media_type: getSingleVal('couple_type')
+          })
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        COUPLE = { deck: data.items, index: 0, player: 1, p1Likes: new Set(), matches: [] };
-        document.getElementById('couple-setup').style.display = 'none';
-        document.getElementById('couple-stage').style.display = 'block';
-        renderCoupleCard();
+        enterCoupleRoom(data.code, 1, data.deck, []);
       } catch (err) {
         alert('Errore: ' + err.message);
       } finally {
-        btn.disabled = false; btn.textContent = 'Crea Mazzo Coppia';
+        btn.disabled = false; btn.textContent = 'Crea Stanza Coppia';
       }
     }
 
-    function renderCoupleCard() {
-      const stage = document.getElementById('couple-stage');
-      if (COUPLE.index >= COUPLE.deck.length) {
-        if (COUPLE.player === 1) {
-          stage.innerHTML = `
-            <div class="sommelier-panel">
-              <h2 class="serif" style="margin-bottom:10px;">Turno completato!</h2>
-              <p style="color:var(--muted);margin-bottom:20px;">Hai messo mi piace a ${COUPLE.p1Likes.size} titoli. Ora passa il telefono alla tua ragazza senza sbirciare!</p>
-              <button class="btn-primary" onclick="startPlayer2()">Tocca a lei</button>
-            </div>
-          `;
-          return;
-        } else {
-          const matchHtml = COUPLE.matches.length
-            ? COUPLE.matches.map(m => `
-                <div class="movie-card" style="margin-bottom:12px;flex-direction:row;align-items:center;" onclick="openDetails('${m.media_type}',${m.tmdb_id})">
-                  <img src="${m.poster}" style="width:70px;height:105px;object-fit:cover;">
-                  <div class="card-body">
-                    <div class="card-title">${escapeHtml(m.title)} (${m.year})</div>
-                    <div class="card-reason">${escapeHtml(m.ai_reason)}</div>
-                  </div>
-                </div>`).join('')
-            : '<p style="color:var(--muted);margin-bottom:16px;">Nessun match stavolta! Riproviamo con un altro mood?</p>';
+    async function joinCoupleRoom() {
+      const code = document.getElementById('join-code-input').value.trim();
+      if (code.length < 4) return alert('Inserisci il codice a 4 cifre!');
+      const btn = document.getElementById('btn-couple-join');
+      btn.disabled = true; btn.textContent = 'Connessione...';
+      try {
+        const res = await fetch(`/api/couple/room/${code}`);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+        enterCoupleRoom(data.code, 2, data.deck, data.matches || []);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Entra nella Stanza';
+      }
+    }
 
-          stage.innerHTML = `
-            <div class="sommelier-panel">
-              <h2 class="serif" style="color:var(--accent-2);margin-bottom:12px;">${COUPLE.matches.length ? '🎉 È un MATCH!' : 'Nessun Match'}</h2>
-              <div style="text-align:left;margin-bottom:18px;">${matchHtml}</div>
-              <button class="btn-ghost" onclick="resetCouple()">Nuova partita</button>
-            </div>
-          `;
-          return;
+    function enterCoupleRoom(code, player, deck, matches) {
+      if (ROOM.pollTimer) clearInterval(ROOM.pollTimer);
+      ROOM = { code, player, deck, index: 0, matches, pollTimer: null };
+      document.getElementById('couple-setup').style.display = 'none';
+      document.getElementById('couple-stage').style.display = 'block';
+      renderCoupleStage();
+      ROOM.pollTimer = setInterval(pollCoupleRoom, 2500);
+    }
+
+    async function pollCoupleRoom() {
+      if (!ROOM.code) return;
+      try {
+        const res = await fetch(`/api/couple/room/${ROOM.code}`);
+        const data = await res.json();
+        if (!data.matches) return;
+        if (data.matches.length !== ROOM.matches.length) {
+          ROOM.matches = data.matches;
+          renderCoupleStage();
         }
+      } catch (_) {}
+    }
+
+    async function coupleSwipe(liked) {
+      const item = ROOM.deck[ROOM.index];
+      ROOM.index++;
+      renderCoupleStage();
+      try {
+        const res = await fetch('/api/couple/swipe', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            code: ROOM.code,
+            player: ROOM.player,
+            tmdb_id: item.tmdb_id,
+            liked: liked
+          })
+        });
+        const data = await res.json();
+        if (data.matches && data.matches.length !== ROOM.matches.length) {
+          ROOM.matches = data.matches;
+          renderCoupleStage();
+        }
+      } catch (_) {}
+    }
+
+    function renderCoupleStage() {
+      const stage = document.getElementById('couple-stage');
+      const matchesHtml = ROOM.matches.length ? `
+        <div class="match-banner">
+          <div class="serif" style="color:var(--accent-2);font-size:1.2rem;margin-bottom:10px;">🎉 È un MATCH! (${ROOM.matches.length})</div>
+          ${ROOM.matches.map(m => `
+            <div class="movie-card" style="margin-bottom:8px;flex-direction:row;align-items:center;" onclick="openDetails('${m.media_type}',${m.tmdb_id})">
+              <img src="${m.poster}" style="width:56px;height:84px;object-fit:cover;">
+              <div class="card-body">
+                <div class="card-title">${escapeHtml(m.title)} (${m.year})</div>
+                <div style="font-size:0.76rem;color:var(--accent-2);">Tocca per trailer & streaming →</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const headerCode = `
+        <div class="room-code-pill" onclick="navigator.clipboard?.writeText('${ROOM.code}');alert('Codice ${ROOM.code} copiato!')" title="Tocca per copiare">
+          <span>STANZA</span>
+          <span style="color:var(--accent-2);">${ROOM.code}</span>
+          <span style="font-size:0.75rem;letter-spacing:0;">📋</span>
+        </div>
+      `;
+
+      if (ROOM.index >= ROOM.deck.length) {
+        stage.innerHTML = `
+          ${headerCode}
+          ${matchesHtml}
+          <div class="sommelier-panel">
+            <h3 class="serif" style="margin-bottom:8px;">Hai finito il mazzo!</h3>
+            <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
+              ${ROOM.matches.length ? 'Avete trovato la serata! Clicca un Match sopra per vedere dove guardarlo.' : 'Resto in attesa degli swipe dall\'altro telefono... appena c\'è un Match apparirà qui automaticamente!'}
+            </p>
+            <button class="btn-ghost" onclick="leaveCoupleRoom()">Esci / Nuova Stanza</button>
+          </div>
+        `;
+        return;
       }
 
-      const item = COUPLE.deck[COUPLE.index];
+      const item = ROOM.deck[ROOM.index];
       stage.innerHTML = `
-        <div style="margin-bottom:12px;font-size:0.85rem;color:var(--muted);">
-          Turno: <strong style="color:var(--accent-2);">${COUPLE.player === 1 ? 'Giocatore 1 (Tu)' : 'Giocatore 2 (Lei)'}</strong> · ${COUPLE.index + 1}/${COUPLE.deck.length}
+        ${headerCode}
+        ${matchesHtml}
+        <div style="margin-bottom:10px;font-size:0.84rem;color:var(--muted);">
+          Carta ${ROOM.index + 1} di ${ROOM.deck.length} · <a href="#" onclick="leaveCoupleRoom();return false;" style="color:var(--muted);">Esci</a>
         </div>
         <div class="swipe-card">
           <div class="swipe-poster">
@@ -1004,38 +1113,21 @@
       `;
     }
 
-    function coupleSwipe(liked) {
-      const item = COUPLE.deck[COUPLE.index];
-      if (liked) {
-        if (COUPLE.player === 1) {
-          COUPLE.p1Likes.add(item.tmdb_id);
-        } else if (COUPLE.p1Likes.has(item.tmdb_id)) {
-          COUPLE.matches.push(item);
-        }
-      }
-      COUPLE.index++;
-      renderCoupleCard();
-    }
-
-    function startPlayer2() {
-      COUPLE.player = 2;
-      COUPLE.index = 0;
-      renderCoupleCard();
-    }
-
-    function resetCouple() {
+    function leaveCoupleRoom() {
+      if (ROOM.pollTimer) clearInterval(ROOM.pollTimer);
+      ROOM = { code: null, player: 1, deck: [], index: 0, matches: [], pollTimer: null };
       document.getElementById('couple-stage').style.display = 'none';
-      document.getElementById('couple-setup').style.display = 'block';
+      document.getElementById('couple-setup').style.display = 'grid';
     }
 
-    // --- LIBRERIA & CALIBRAZIONE ---
+    // --- LIBRERIA & CALIBRAZIONE INFINITA ---
     async function loadLibrary() {
       const res = await fetch('/api/library');
       const data = await res.json();
       LIBRARY_ITEMS = data.items || [];
       const seenCount = LIBRARY_ITEMS.filter(x => x.rating !== 'watchlist').length;
       const watchCount = LIBRARY_ITEMS.filter(x => x.rating === 'watchlist').length;
-      document.getElementById('lib-stats').textContent = `${seenCount} titoli già visti in memoria · ${watchCount} in lista da vedere`;
+      document.getElementById('lib-stats').textContent = `${seenCount} titoli già visti · ${watchCount} in lista da vedere`;
       renderFilteredLibrary();
     }
 
@@ -1046,10 +1138,17 @@
       renderFilteredLibrary();
     }
 
+    function filterLibraryWho(who, btn) {
+      CURRENT_LIB_WHO = who;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      renderFilteredLibrary();
+    }
+
     function renderFilteredLibrary() {
-      const list = CURRENT_LIB_FILTER === 'all'
-        ? LIBRARY_ITEMS
-        : LIBRARY_ITEMS.filter(x => x.rating === CURRENT_LIB_FILTER);
+      let list = LIBRARY_ITEMS;
+      if (CURRENT_LIB_FILTER !== 'all') list = list.filter(x => x.rating === CURRENT_LIB_FILTER);
+      if (CURRENT_LIB_WHO !== 'all') list = list.filter(x => (x.watched_by || 'both') === CURRENT_LIB_WHO);
       renderGrid('library-grid', list);
     }
 
@@ -1057,20 +1156,44 @@
       const box = document.getElementById('calibration-box');
       if (box.style.display === 'block') { box.style.display = 'none'; return; }
       box.style.display = 'block';
-      document.getElementById('calibration-grid').innerHTML = '<div class="loader">Caricamento classici...</div>';
-      const res = await fetch('/api/calibration');
-      const data = await res.json();
-      renderGrid('calibration-grid', data.items || [], true);
+      CAL_PAGE = 1;
+      await fetchCalibrationPage(false);
+    }
+
+    async function setCalibrationGenre(genre, btn) {
+      CAL_GENRE = genre;
+      CAL_PAGE = 1;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      await fetchCalibrationPage(false);
+    }
+
+    async function loadMoreCalibration() {
+      CAL_PAGE++;
+      await fetchCalibrationPage(true);
+    }
+
+    async function fetchCalibrationPage(append) {
+      const btn = document.getElementById('btn-cal-more');
+      btn.disabled = true; btn.textContent = 'Caricamento...';
+      if (!append) document.getElementById('calibration-grid').innerHTML = '<div class="loader">Caricamento film...</div>';
+      try {
+        const res = await fetch(`/api/calibration?page=${CAL_PAGE}&genre=${CAL_GENRE}`);
+        const data = await res.json();
+        renderGrid('calibration-grid', data.items || [], true, append);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Carica altri 20 film';
+      }
     }
 
     async function quickMarkSeen(key, cardEl) {
-      await saveRating(key, 'ok', null);
-      cardEl.style.opacity = '0.25';
+      await saveRating(key, 'ok', null, 'both');
+      cardEl.style.opacity = '0.22';
       cardEl.style.pointerEvents = 'none';
       loadLibrary();
     }
 
-    // Avvio iniziale
+    // Avvio
     loadTrending('all');
   </script>
 </body>
