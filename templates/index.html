@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nichia!" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=2" />
-  <link rel="apple-touch-icon" href="/icon.svg?v=2" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg?v=3" />
+  <link rel="apple-touch-icon" href="/icon.svg?v=3" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -26,6 +26,7 @@
       --accent-glow: rgba(232, 74, 39, 0.35);
       --accent-2: #FF6B3D;
       --gold: #E5B95C;
+      --green: #34D399;
       --radius: 14px;
     }
 
@@ -54,89 +55,113 @@
     .serif { font-family: 'Playfair Display', serif; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 10, 10, 0.88);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 10, 10, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
     }
-
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
+    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-text h1 { font-family: 'Playfair Display', serif; font-size: 1.35rem; letter-spacing: 0.02em; line-height: 1; }
     .brand-text span { display: block; font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-2); margin-top: 3px; font-weight: 700; }
 
-    .desktop-nav { display: flex; gap: 8px; }
+    .desktop-nav { display: flex; gap: 6px; align-items: center; }
     .nav-btn {
       background: transparent; border: 1px solid transparent; color: var(--muted);
-      padding: 9px 16px; border-radius: 99px; font-size: 0.9rem; font-weight: 500;
+      padding: 8px 14px; border-radius: 99px; font-size: 0.88rem; font-weight: 500;
       cursor: pointer; transition: all 0.2s;
     }
     .nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
     .nav-btn.active { color: var(--text); background: rgba(232, 74, 39, 0.14); border-color: rgba(232, 74, 39, 0.45); }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 24px 20px; }
+    .subs-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 99px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
+    }
+    .subs-btn:hover { border-color: var(--accent); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 20px; }
 
     .tab-section { display: none; animation: fadeIn 0.22s ease; }
     .tab-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .vibe-box, .sommelier-panel {
-      background: var(--surface);
+    /* HERO CHICCA DI STASERA */
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: flex-end;
+      background-size: cover;
+      background-position: center;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,10,10,0.96) 15%, rgba(11,10,10,0.45) 60%, rgba(11,10,10,0.2));
+    }
+    .hero-content { position: relative; z-index: 2; padding: 26px; max-width: 680px; }
+    .hero-tag {
+      display: inline-block; background: var(--accent); color: #fff;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
+    }
+
+    /* CAROSELLO ORIZZONTALE HOME */
+    .h-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+    .h-scroll .movie-card { flex: 0 0 155px; scroll-snap-align: start; }
+
+    .vibe-box, .sommelier-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; margin-bottom: 24px;
     }
     .vibe-box { background: radial-gradient(circle at top right, rgba(232, 74, 39, 0.18), transparent 55%), var(--surface); }
-    .vibe-box h2 { font-size: 1.8rem; margin-bottom: 8px; font-weight: 600; }
-    .vibe-box p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+    .vibe-box h2 { font-size: 1.65rem; margin-bottom: 8px; font-weight: 600; }
+    .vibe-box p { color: var(--muted); margin-bottom: 16px; font-size: 0.92rem; }
 
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .input-noir {
-      flex: 1; min-width: 220px; background: var(--bg); border: 1px solid var(--border);
-      color: var(--text); padding: 13px 16px; border-radius: 12px; font-size: 0.95rem;
+      flex: 1; min-width: 210px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 15px; border-radius: 12px; font-size: 0.94rem;
       font-family: inherit; outline: none; transition: border 0.2s;
     }
     .input-noir:focus { border-color: var(--accent); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #C93314);
-      color: #fff; border: none; padding: 13px 22px; border-radius: 12px;
-      font-weight: 700; font-size: 0.92rem; cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s; box-shadow: 0 6px 20px var(--accent-glow);
+      color: #fff; border: none; padding: 12px 20px; border-radius: 12px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      transition: transform 0.15s; box-shadow: 0 6px 20px var(--accent-glow);
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-ghost {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 12px 18px; border-radius: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+      padding: 11px 16px; border-radius: 12px; font-weight: 500; cursor: pointer; transition: all 0.2s; font-size: 0.88rem;
     }
     .btn-ghost:hover { border-color: var(--accent); }
 
     .btn-danger {
       background: rgba(232, 74, 39, 0.12); color: #FF7A59; border: 1px solid rgba(232, 74, 39, 0.35);
-      padding: 12px 16px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s;
-    }
-    .btn-danger:hover { background: rgba(232, 74, 39, 0.25); }
-
-    .section-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin: 24px 0 16px; flex-wrap: wrap; gap: 12px;
+      padding: 11px 14px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 0.88rem;
     }
 
-    .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 18px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 14px; flex-wrap: wrap; gap: 10px; }
+
+    .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
 
     .movie-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -150,71 +175,88 @@
 
     .badge-vote {
       position: absolute; top: 8px; right: 8px; background: rgba(11, 10, 10, 0.85);
-      color: var(--gold); font-size: 0.74rem; font-weight: 700; padding: 4px 8px;
+      color: var(--gold); font-size: 0.72rem; font-weight: 700; padding: 3px 7px;
       border-radius: 8px; border: 1px solid rgba(229, 185, 92, 0.3);
     }
     .badge-status {
       position: absolute; top: 8px; left: 8px; background: var(--accent);
-      color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 8px; border-radius: 8px;
+      color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 8px;
     }
     .badge-who {
       position: absolute; bottom: 8px; left: 8px; background: rgba(11, 10, 10, 0.82);
-      color: var(--text); font-size: 0.7rem; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border);
+      color: var(--text); font-size: 0.68rem; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border);
     }
 
-    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .card-title { font-weight: 700; font-size: 0.92rem; line-height: 1.25; }
-    .card-meta { font-size: 0.76rem; color: var(--muted); }
+    .card-body { padding: 11px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .card-title { font-weight: 700; font-size: 0.9rem; line-height: 1.25; }
+    .card-meta { font-size: 0.75rem; color: var(--muted); }
     .card-reason {
-      font-size: 0.78rem; color: #D9CFC3; background: rgba(232, 74, 39, 0.10);
+      font-size: 0.76rem; color: #D9CFC3; background: rgba(232, 74, 39, 0.10);
       border-left: 2px solid var(--accent); padding: 6px 8px; border-radius: 4px; margin-top: 4px; line-height: 1.35;
     }
 
-    .q-group { margin-bottom: 18px; }
-    .q-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 9px; display: block; font-weight: 700; }
+    .q-group { margin-bottom: 16px; }
+    .q-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; display: block; font-weight: 700; }
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 99px; font-size: 0.85rem; cursor: pointer; transition: all 0.15s;
+      padding: 7px 13px; border-radius: 99px; font-size: 0.84rem; cursor: pointer; transition: all 0.15s;
     }
     .chip:hover { border-color: var(--accent); }
     .chip.selected { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
 
-    .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    /* MODALITÀ COPPIA & TOUCH SWIPE */
+    .couple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .room-code-pill {
       display: inline-flex; align-items: center; gap: 10px;
       background: rgba(232, 74, 39, 0.14); border: 1px solid var(--accent);
       padding: 8px 16px; border-radius: 99px; font-weight: 700; letter-spacing: 0.15em;
       font-size: 1.05rem; color: var(--text); margin-bottom: 14px; cursor: pointer;
     }
+    .couple-stage { max-width: 420px; margin: 0 auto; text-align: center; }
 
-    .couple-stage { max-width: 440px; margin: 0 auto; text-align: center; }
     .swipe-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
       overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6); text-align: left;
+      position: relative; touch-action: pan-y; user-select: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .swipe-poster { position: relative; height: 400px; background: #1a1717; }
+    .swipe-stamp {
+      position: absolute; top: 24px; z-index: 10; font-size: 1.5rem; font-weight: 800;
+      padding: 6px 14px; border-radius: 10px; border: 3px solid; opacity: 0; pointer-events: none;
+    }
+    .swipe-stamp.yes { left: 20px; color: var(--green); border-color: var(--green); transform: rotate(-12deg); }
+    .swipe-stamp.no { right: 20px; color: var(--accent-2); border-color: var(--accent-2); transform: rotate(12deg); }
+
+    .swipe-poster { position: relative; height: 390px; background: #1a1717; pointer-events: none; }
     .swipe-poster img { width: 100%; height: 100%; object-fit: cover; }
     .swipe-gradient { position: absolute; inset: 0; background: linear-gradient(to top, var(--surface) 5%, transparent 55%); }
-    .swipe-info { padding: 16px 20px 20px; }
+    .swipe-info { padding: 16px 20px 20px; pointer-events: none; }
 
-    .swipe-actions { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
+    .swipe-actions { display: flex; justify-content: center; gap: 18px; margin-top: 16px; }
     .swipe-btn {
-      width: 66px; height: 66px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 1.55rem; cursor: pointer; transition: transform 0.15s;
+      width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 1.5rem; cursor: pointer; transition: transform 0.15s;
     }
     .swipe-btn:hover { transform: scale(1.08); }
     .swipe-btn.like { background: var(--accent); border-color: var(--accent); box-shadow: 0 6px 22px var(--accent-glow); }
 
     .match-banner {
       background: linear-gradient(135deg, rgba(232, 74, 39, 0.25), rgba(20, 18, 18, 0.95));
-      border: 1px solid var(--accent); border-radius: 16px; padding: 16px; margin-bottom: 18px; text-align: left;
+      border: 1px solid var(--accent); border-radius: 16px; padding: 16px; margin-bottom: 16px; text-align: left;
     }
 
+    /* STATISTICHE */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-val { font-size: 1.55rem; font-weight: 700; color: var(--accent-2); font-family: 'Playfair Display', serif; }
+    .stat-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+    /* MODAL */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.84); backdrop-filter: blur(8px);
-      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-backdrop.open { display: flex; }
 
@@ -222,28 +264,36 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative;
     }
-    .modal-hero { height: 230px; background-size: cover; background-position: center; position: relative; }
+    .modal-hero { height: 220px; background-size: cover; background-position: center; position: relative; }
     .modal-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--surface), rgba(11,10,10,0.2)); }
     .modal-close {
       position: absolute; top: 14px; right: 14px; z-index: 5; background: rgba(11,10,10,0.75);
       color: #fff; border: 1px solid var(--border); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
     }
-    .modal-content { padding: 0 24px 26px; margin-top: -46px; position: relative; z-index: 2; }
+    .modal-content { padding: 0 22px 26px; margin-top: -44px; position: relative; z-index: 2; }
 
     .provider-pill {
       display: inline-flex; align-items: center; gap: 6px; background: var(--bg);
       border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; margin: 4px 6px 4px 0;
     }
+    .provider-pill.mine { border-color: var(--green); background: rgba(52, 211, 153, 0.12); color: #A7F3D0; }
     .provider-pill img { width: 20px; height: 20px; border-radius: 4px; }
 
-    .rate-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .person-chip {
+      display: inline-block; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 4px 10px; border-radius: 99px; font-size: 0.78rem;
+      margin: 3px 5px 3px 0; cursor: pointer;
+    }
+    .person-chip:hover { border-color: var(--accent); color: var(--accent-2); }
+
+    .rate-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
     .rate-btn {
-      flex: 1; min-width: 105px; background: var(--surface-2); border: 1px solid var(--border);
-      color: var(--text); padding: 10px; border-radius: 10px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+      flex: 1; min-width: 98px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); padding: 9px; border-radius: 10px; cursor: pointer; font-size: 0.83rem; font-weight: 600;
     }
     .rate-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .trailer-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 12px; margin-top: 16px; }
+    .trailer-frame { width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 12px; margin-top: 14px; }
 
     .mobile-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
@@ -257,14 +307,14 @@
     }
     .mobile-nav button.active { color: var(--accent-2); font-weight: 700; }
 
-    .loader { text-align: center; padding: 34px; color: var(--muted); font-style: italic; grid-column: 1 / -1; }
+    .loader { text-align: center; padding: 30px; color: var(--muted); font-style: italic; grid-column: 1 / -1; }
 
     @media (max-width: 768px) {
       .desktop-nav { display: none; }
       .mobile-nav { display: flex; }
       .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .vibe-box, .sommelier-panel { padding: 18px; }
-      .vibe-box h2 { font-size: 1.42rem; }
+      .hero-banner { min-height: 230px; }
     }
   </style>
 </head>
@@ -273,7 +323,7 @@
   <header>
     <div class="header-inner">
       <div class="brand" onclick="switchTab('explore')">
-        <img src="/icon.svg?v=2" width="42" height="42" alt="Nichia Cinematic!" style="border-radius:10px;display:block;">
+        <img src="/icon.svg?v=3" width="42" height="42" alt="Nichia Cinematic!" style="border-radius:10px;display:block;">
         <div class="brand-text">
           <h1>Nichia</h1>
           <span>Cinematic!</span>
@@ -281,22 +331,26 @@
       </div>
 
       <nav class="desktop-nav">
-        <button class="nav-btn active" data-tab="explore" onclick="switchTab('explore')">Esplora & Vibe</button>
+        <button class="nav-btn active" data-tab="explore" onclick="switchTab('explore')">Home & Vibe</button>
         <button class="nav-btn" data-tab="sommelier" onclick="switchTab('sommelier')">Sommelier AI</button>
-        <button class="nav-btn" data-tab="couple" onclick="switchTab('couple')">Modalità Coppia</button>
+        <button class="nav-btn" data-tab="couple" onclick="switchTab('couple')">Coppia</button>
         <button class="nav-btn" data-tab="library" onclick="switchTab('library')">Libreria</button>
       </nav>
+
+      <button class="subs-btn" onclick="openSubsModal()">📺 Abbonamenti</button>
     </div>
   </header>
 
   <main>
-    <!-- TAB 1: ESPLORA & VIBE -->
+    <!-- TAB 1: HOME SU MISURA & VIBE -->
     <section id="tab-explore" class="tab-section active">
+      <div id="hero-slot"></div>
+
       <div class="vibe-box">
         <h2 class="serif">Che atmosfera cercate stasera?</h2>
         <p>Descrivi un vibe libero all'AI oppure cerca un titolo specifico su TMDB.</p>
         <div class="search-row">
-          <input id="vibe-input" class="input-noir" placeholder="Es: thriller psicologico in un posto isolato con colpo di scena finale..." onkeydown="if(event.key==='Enter') runVibeSearch()" />
+          <input id="vibe-input" class="input-noir" placeholder="Es: thriller psicologico in un posto isolato con colpo di scena..." onkeydown="if(event.key==='Enter') runVibeSearch()" />
           <button class="btn-primary" id="btn-vibe" onclick="runVibeSearch()">Chiedi all'AI</button>
           <button class="btn-ghost" onclick="runTmdbSearch()">Cerca Titolo</button>
         </div>
@@ -305,18 +359,22 @@
       <div id="explore-results-wrap" style="display:none;">
         <div class="section-head">
           <h3 class="serif" id="explore-results-title">Proposte per te</h3>
-          <button class="btn-ghost" style="padding:7px 12px;font-size:0.8rem;" onclick="clearExploreResults()">Torna ai Trend</button>
+          <button class="btn-ghost" style="padding:7px 12px;font-size:0.8rem;" onclick="clearExploreResults()">Torna alla Home</button>
         </div>
         <div id="explore-results-grid" class="movie-grid"></div>
       </div>
 
-      <div id="trending-wrap">
+      <div id="home-dynamic-wrap">
+        <div id="home-watchlist-slot"></div>
+        <div id="home-because-slot"></div>
+
         <div class="section-head">
-          <h3 class="serif">In sala & Tendenze della settimana</h3>
+          <h3 class="serif">In sala & Tendenze</h3>
           <div class="chip-row">
-            <button class="chip selected" onclick="loadTrending('all', this)">Tutti</button>
-            <button class="chip" onclick="loadTrending('movie', this)">Film</button>
-            <button class="chip" onclick="loadTrending('tv', this)">Serie TV</button>
+            <button class="chip selected" onclick="loadTrending('all', false, this)">Tutti</button>
+            <button class="chip" onclick="loadTrending('movie', false, this)">Film</button>
+            <button class="chip" onclick="loadTrending('tv', false, this)">Serie TV</button>
+            <button class="chip" onclick="loadTrending('movie', true, this)">📺 Sui miei abbonamenti</button>
           </div>
         </div>
         <div id="trending-grid" class="movie-grid"><div class="loader">Caricamento locandine...</div></div>
@@ -327,7 +385,7 @@
     <section id="tab-sommelier" class="tab-section">
       <div class="sommelier-panel">
         <h2 class="serif" style="margin-bottom:6px;">Il Sommelier AI</h2>
-        <p style="color:var(--muted);margin-bottom:20px;font-size:0.92rem;">Rispondi al volo: escluderò automaticamente i titoli già visti in base a chi guarda stasera.</p>
+        <p style="color:var(--muted);margin-bottom:18px;font-size:0.9rem;">Esclude automaticamente i già visti e ricorda i tuoi abbonamenti salvati.</p>
 
         <div class="q-group">
           <span class="q-label">1. Cosa guardiamo?</span>
@@ -368,20 +426,21 @@
         </div>
 
         <div class="q-group">
-          <span class="q-label">5. Piattaforme (opzionale)</span>
-          <div class="chip-row" data-multi="platforms">
+          <span class="q-label">5. Piattaforme (preselezionate dai tuoi abbonamenti)</span>
+          <div class="chip-row" data-multi="platforms" id="sommelier-platforms">
             <button class="chip" data-val="Netflix">Netflix</button>
             <button class="chip" data-val="Amazon Prime Video">Prime Video</button>
             <button class="chip" data-val="Disney+">Disney+</button>
             <button class="chip" data-val="NOW / Sky">NOW / Sky</button>
             <button class="chip" data-val="Apple TV+">Apple TV+</button>
             <button class="chip" data-val="RaiPlay">RaiPlay</button>
+            <button class="chip" data-val="Paramount+">Paramount+</button>
           </div>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <button class="btn-primary" id="btn-sommelier" onclick="runSommelier(false)">Trova 5 titoli perfetti</button>
-          <button class="btn-ghost" id="btn-sommelier-more" style="display:none;" onclick="runSommelier(true)">↻ Non mi convincono, dammene altri 5</button>
+          <button class="btn-ghost" id="btn-sommelier-more" style="display:none;" onclick="runSommelier(true)">↻ Dammene altri 5</button>
         </div>
       </div>
 
@@ -394,7 +453,7 @@
         <div class="sommelier-panel" style="margin-bottom:0;">
           <h2 class="serif" style="margin-bottom:8px;">Crea una Stanza</h2>
           <p style="color:var(--muted);margin-bottom:18px;font-size:0.9rem;">
-            Genera un mazzo e ricevi un codice a 4 cifre da dare alla tua ragazza: farete swipe dai vostri due telefoni in tempo reale!
+            Trascina le locandine col dito da due telefoni in tempo reale! I Match vengono salvati automaticamente in Libreria.
           </p>
           <div class="q-group">
             <span class="q-label">Tipo</span>
@@ -418,10 +477,10 @@
         <div class="sommelier-panel" style="margin-bottom:0;">
           <h2 class="serif" style="margin-bottom:8px;">Entra con Codice</h2>
           <p style="color:var(--muted);margin-bottom:18px;font-size:0.9rem;">
-            Hai già il codice della stanza creato dall'altro telefono? Inseriscilo qui per iniziare lo swipe sincronizzato.
+            Inserisci il codice a 4 cifre creato dall'altro telefono per iniziare lo swipe sincronizzato.
           </p>
           <div class="q-group">
-            <span class="q-label">Codice stanza (4 cifre)</span>
+            <span class="q-label">Codice stanza</span>
             <input id="join-code-input" class="input-noir" type="tel" maxlength="4" placeholder="Es: 4821" style="width:100%;font-size:1.3rem;letter-spacing:0.25em;text-align:center;" />
           </div>
           <button class="btn-primary" id="btn-couple-join" onclick="joinCoupleRoom()" style="width:100%;">Entra nella Stanza</button>
@@ -431,26 +490,63 @@
       <div id="couple-stage" class="couple-stage" style="display:none;"></div>
     </section>
 
-    <!-- TAB 4: LIBRERIA & CALIBRAZIONE -->
+    <!-- TAB 4: LIBRERIA, STATISTICHE, IMPORT & SORTEGGIO -->
     <section id="tab-library" class="tab-section">
       <div class="section-head" style="margin-top:0;">
         <div>
           <h2 class="serif">La tua Libreria</h2>
-          <p style="color:var(--muted);font-size:0.9rem;" id="lib-stats">Caricamento storico...</p>
+          <p style="color:var(--muted);font-size:0.88rem;" id="lib-stats">Caricamento storico...</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-primary" onclick="toggleCalibration()">Calibrazione Rapida</button>
-          <button class="btn-danger" onclick="resetLibrary()">🗑️ Svuota</button>
+          <button class="btn-primary" onclick="runRoulette()">🎲 Sorteggio</button>
+          <button class="btn-ghost" onclick="toggleCalibration()">⚡ Calibra</button>
+          <button class="btn-ghost" onclick="toggleBox('import-box')">📥 Importa</button>
+          <button class="btn-ghost" onclick="toggleStats()">📊 Statistiche</button>
+          <button class="btn-danger" onclick="resetLibrary()">🗑️</button>
         </div>
       </div>
 
+      <!-- BOX STATISTICHE -->
+      <div id="stats-box" class="sommelier-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 class="serif">Nichia Wrapped — Le vostre statistiche</h3>
+          <button class="btn-ghost" style="padding:6px 12px;" onclick="toggleBox('stats-box')">Chiudi</button>
+        </div>
+        <div id="stats-content"></div>
+      </div>
+
+      <!-- BOX IMPORTAZIONE MASSIVA -->
+      <div id="import-box" class="sommelier-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 class="serif">Importa lista film/serie</h3>
+          <button class="btn-ghost" style="padding:6px 12px;" onclick="toggleBox('import-box')">Chiudi</button>
+        </div>
+        <p style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Incolla fino a 40 titoli (uno per riga o separati da virgola): li cercherò su TMDB e li aggiungerò subito.</p>
+        <textarea id="import-textarea" class="input-noir" rows="4" style="width:100%;margin-bottom:12px;" placeholder="Inception&#10;Shutter Island&#10;Breaking Bad&#10;Parasite"></textarea>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+          <div class="chip-row" data-single="import_who">
+            <button class="chip selected" data-val="both">👫 Insieme</button>
+            <button class="chip" data-val="me">👤 Solo io</button>
+            <button class="chip" data-val="her">👩 Solo lei</button>
+          </div>
+          <div class="chip-row" data-single="import_rating">
+            <button class="chip" data-val="loved">🔥 Adorati</button>
+            <button class="chip selected" data-val="ok">👍 Visti Ok</button>
+            <button class="chip" data-val="disliked">👎 Bocciati</button>
+            <button class="chip" data-val="watchlist">🔖 Da vedere</button>
+          </div>
+        </div>
+        <button class="btn-primary" id="btn-import-go" onclick="runBulkImport()">Importa su TMDB</button>
+        <div id="import-result" style="margin-top:10px;font-size:0.85rem;color:var(--muted);"></div>
+      </div>
+
+      <!-- BOX CALIBRAZIONE -->
       <div id="calibration-box" class="sommelier-panel" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <h3 class="serif">Calibrazione Rapida</h3>
           <button class="btn-ghost" style="padding:6px 12px;" onclick="toggleCalibration()">Chiudi</button>
         </div>
-
-        <div style="margin-bottom:14px;">
+        <div style="margin-bottom:12px;">
           <span class="q-label" style="margin-bottom:6px;">Segna come visto da:</span>
           <div class="chip-row" id="cal-who-chips">
             <button class="chip selected" onclick="setCalibrationWho('both', this)">👫 Insieme</button>
@@ -458,11 +554,10 @@
             <button class="chip" onclick="setCalibrationWho('her', this)">👩 Solo lei</button>
           </div>
         </div>
-
         <div style="margin-bottom:16px;">
           <span class="q-label" style="margin-bottom:6px;">Filtra per genere:</span>
           <div class="chip-row" id="cal-genre-chips">
-            <button class="chip selected" onclick="setCalibrationGenre('', this)">Tutti i generi</button>
+            <button class="chip selected" onclick="setCalibrationGenre('', this)">Tutti</button>
             <button class="chip" onclick="setCalibrationGenre('53', this)">Thriller</button>
             <button class="chip" onclick="setCalibrationGenre('18', this)">Dramma</button>
             <button class="chip" onclick="setCalibrationGenre('28', this)">Azione</button>
@@ -472,15 +567,16 @@
             <button class="chip" onclick="setCalibrationGenre('80', this)">Crime</button>
           </div>
         </div>
-
         <div id="calibration-grid" class="movie-grid"></div>
         <div style="text-align:center;margin-top:18px;">
           <button class="btn-ghost" id="btn-cal-more" onclick="loadMoreCalibration()">Carica altri 20 film</button>
         </div>
       </div>
 
+      <!-- FILTRI LIBRERIA -->
       <div class="chip-row" style="margin-bottom:10px;">
         <button class="chip selected" onclick="filterLibrary('all', this)">Tutti</button>
+        <button class="chip" onclick="filterLibrary('match', this)">❤️ Match Coppia</button>
         <button class="chip" onclick="filterLibrary('watchlist', this)">🔖 Da vedere</button>
         <button class="chip" onclick="filterLibrary('loved', this)">🔥 Adorati</button>
         <button class="chip" onclick="filterLibrary('ok', this)">👍 Ok</button>
@@ -498,12 +594,13 @@
   </main>
 
   <nav class="mobile-nav">
-    <button class="active" data-tab="explore" onclick="switchTab('explore')"><span>🎬</span>Esplora</button>
+    <button class="active" data-tab="explore" onclick="switchTab('explore')"><span>🎬</span>Home</button>
     <button data-tab="sommelier" onclick="switchTab('sommelier')"><span>✨</span>Sommelier</button>
     <button data-tab="couple" onclick="switchTab('couple')"><span>❤️</span>Coppia</button>
     <button data-tab="library" onclick="switchTab('library')"><span>📚</span>Libreria</button>
   </nav>
 
+  <!-- MODAL DETTAGLIO / ABBONAMENTI / SORTEGGIO -->
   <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">✕</button>
@@ -516,7 +613,9 @@
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 
+    const ALL_PLATFORMS = ["Netflix", "Amazon Prime Video", "Disney+", "NOW / Sky", "Apple TV+", "RaiPlay", "Paramount+"];
     const ITEM_CACHE = {};
+    let SAVED_PLATFORMS = [];
     let LIBRARY_ITEMS = [];
     let CURRENT_LIB_FILTER = 'all';
     let CURRENT_LIB_WHO = 'all';
@@ -525,7 +624,6 @@
     let CAL_GENRE = '';
     let CAL_WHO = 'both';
     let MODAL_WHO = 'both';
-
     let ROOM = { code: null, player: 1, deck: [], index: 0, matches: [], pollTimer: null };
 
     function switchTab(tab) {
@@ -533,6 +631,11 @@
       document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'library') loadLibrary();
+    }
+
+    function toggleBox(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
     }
 
     document.querySelectorAll('.chip-row[data-single]').forEach(row => {
@@ -554,12 +657,16 @@
       const sel = document.querySelector(`.chip-row[data-single="${name}"] .chip.selected`);
       return sel ? sel.dataset.val : '';
     }
-
     function getMultiVals(name) {
       return [...document.querySelectorAll(`.chip-row[data-multi="${name}"] .chip.selected`)].map(c => c.dataset.val);
     }
 
-    function ratingBadge(r) {
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function ratingBadge(r, isMatch) {
+      if (isMatch && r === 'watchlist') return '❤️ Match';
       if (r === 'loved') return '🔥 Adorato';
       if (r === 'ok') return '👍 Visto';
       if (r === 'disliked') return '👎 No';
@@ -578,7 +685,7 @@
       const key = `${item.media_type}_${item.tmdb_id}`;
       ITEM_CACHE[key] = item;
       const r = item.user_rating || item.rating;
-      const badge = ratingBadge(r);
+      const badge = ratingBadge(r, item.is_match);
       const who = r ? whoBadge(item.watched_by) : '';
       const poster = item.poster || item.poster_path || '';
       return `
@@ -591,13 +698,13 @@
           </div>
           <div class="card-body">
             <div class="card-title">${escapeHtml(item.title)}</div>
-            <div class="card-meta">${item.year || ''} · ${item.media_type === 'tv' ? 'Serie TV' : 'Film'}</div>
+            <div class="card-meta">${item.year || ''} · ${item.media_type === 'tv' ? 'Serie TV' : 'Film'}${item.score ? ` · ${item.score}/10` : ''}</div>
             ${item.ai_reason ? `<div class="card-reason">${escapeHtml(item.ai_reason)}</div>` : ''}
             ${isCalibration ? `
               <div style="display:flex;gap:6px;margin-top:8px;">
-                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','loved',this)" title="Adorato">🔥</button>
-                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','ok',this)" title="Visto Ok">👍</button>
-                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','disliked',this)" title="Bocciato">👎</button>
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','loved',this)">🔥</button>
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','ok',this)">👍</button>
+                <button class="btn-ghost" style="flex:1;padding:7px 0;font-size:1rem;" onclick="quickMarkSeen('${key}','disliked',this)">👎</button>
               </div>
             ` : ''}
           </div>
@@ -616,19 +723,87 @@
       else el.innerHTML = html;
     }
 
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    // --- ABBONAMENTI SALVATI ---
+    function syncSommelierPlatforms() {
+      document.querySelectorAll('#sommelier-platforms .chip').forEach(c => {
+        c.classList.toggle('selected', SAVED_PLATFORMS.includes(c.dataset.val));
+      });
     }
 
-    // --- ESPLORA, VIBE & SEARCH ---
-    async function loadTrending(type = 'all', btn = null) {
+    function openSubsModal() {
+      const modal = document.getElementById('detail-modal');
+      const inner = document.getElementById('modal-inner');
+      modal.classList.add('open');
+      inner.innerHTML = `
+        <div style="padding:26px;">
+          <h2 class="serif" style="margin-bottom:8px;">📺 I vostri Abbonamenti</h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
+            Seleziona le piattaforme che avete attive: verranno preselezionate nel Sommelier AI ed evidenziate in verde nelle schede film.
+          </p>
+          <div class="chip-row" id="subs-modal-chips" style="margin-bottom:22px;">
+            ${ALL_PLATFORMS.map(p => `<button class="chip ${SAVED_PLATFORMS.includes(p)?'selected':''}" data-val="${p}" onclick="this.classList.toggle('selected')">${p}</button>`).join('')}
+          </div>
+          <button class="btn-primary" onclick="saveSubsModal()">Salva Abbonamenti</button>
+        </div>
+      `;
+    }
+
+    async function saveSubsModal() {
+      const selected = [...document.querySelectorAll('#subs-modal-chips .chip.selected')].map(c => c.dataset.val);
+      await fetch('/api/prefs', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ platforms: selected })
+      });
+      SAVED_PLATFORMS = selected;
+      syncSommelierPlatforms();
+      closeModal();
+    }
+
+    // --- DASHBOARD SU MISURA ---
+    async function loadDashboard() {
+      try {
+        const res = await fetch('/api/dashboard');
+        const d = await res.json();
+        if (d.platforms) {
+          SAVED_PLATFORMS = d.platforms;
+          syncSommelierPlatforms();
+        }
+        if (d.hero) {
+          document.getElementById('hero-slot').innerHTML = `
+            <div class="hero-banner" style="background-image:url('${d.hero.backdrop || d.hero.poster}')" onclick="openDetails('${d.hero.media_type}', ${d.hero.tmdb_id})">
+              <div class="hero-content">
+                <span class="hero-tag">✨ La Chicca di Stasera</span>
+                <h2 class="serif" style="font-size:2rem;line-height:1.15;margin-bottom:6px;">${escapeHtml(d.hero.title)}</h2>
+                <div style="color:var(--gold);font-size:0.86rem;font-weight:700;margin-bottom:8px;">${d.hero.year} · ★ ${d.hero.vote}</div>
+                <p style="color:#E5DFD5;font-size:0.92rem;line-height:1.45;">${escapeHtml(d.hero.ai_reason || d.hero.overview)}</p>
+              </div>
+            </div>
+          `;
+        }
+        if (d.watchlist && d.watchlist.length) {
+          document.getElementById('home-watchlist-slot').innerHTML = `
+            <div class="section-head"><h3 class="serif">🔖 Pronti in Watchlist & Match</h3></div>
+            <div class="h-scroll">${d.watchlist.map(i => cardHtml(i, false)).join('')}</div>
+          `;
+        }
+        if (d.because && d.because.length) {
+          document.getElementById('home-because-slot').innerHTML = d.because.map(row => `
+            <div class="section-head"><h3 class="serif">🔥 Perché avete adorato ${escapeHtml(row.source_title)}</h3></div>
+            <div class="h-scroll">${row.items.map(i => cardHtml(i, false)).join('')}</div>
+          `).join('');
+        }
+      } catch (_) {}
+    }
+
+    // --- ESPLORA, VIBE, SEARCH & PERSON ---
+    async function loadTrending(type = 'all', mySubs = false, btn = null) {
       if (btn) {
         btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
         btn.classList.add('selected');
       }
       document.getElementById('trending-grid').innerHTML = '<div class="loader">Caricamento locandine...</div>';
       try {
-        const res = await fetch(`/api/trending?type=${type}`);
+        const res = await fetch(`/api/trending?type=${type}&my_subs=${mySubs ? 1 : 0}`);
         const data = await res.json();
         if (data.error) throw new Error(data.error);
         renderGrid('trending-grid', data.items);
@@ -642,7 +817,7 @@
       if (!vibe) return;
       const btn = document.getElementById('btn-vibe');
       btn.disabled = true; btn.textContent = 'Cerco...';
-      document.getElementById('trending-wrap').style.display = 'none';
+      document.getElementById('home-dynamic-wrap').style.display = 'none';
       document.getElementById('explore-results-wrap').style.display = 'block';
       document.getElementById('explore-results-title').textContent = `Vibe: "${vibe}"`;
       document.getElementById('explore-results-grid').innerHTML = '<div class="loader">Il Sommelier AI sta rovistando nell\'archivio...</div>';
@@ -664,7 +839,7 @@
     async function runTmdbSearch() {
       const q = document.getElementById('vibe-input').value.trim();
       if (!q) return;
-      document.getElementById('trending-wrap').style.display = 'none';
+      document.getElementById('home-dynamic-wrap').style.display = 'none';
       document.getElementById('explore-results-wrap').style.display = 'block';
       document.getElementById('explore-results-title').textContent = `Risultati per "${q}"`;
       document.getElementById('explore-results-grid').innerHTML = '<div class="loader">Ricerca su TMDB...</div>';
@@ -673,9 +848,21 @@
       renderGrid('explore-results-grid', data.items || []);
     }
 
+    async function openPerson(personId, name) {
+      closeModal();
+      switchTab('explore');
+      document.getElementById('home-dynamic-wrap').style.display = 'none';
+      document.getElementById('explore-results-wrap').style.display = 'block';
+      document.getElementById('explore-results-title').textContent = `🎬 Filmografia di ${name}`;
+      document.getElementById('explore-results-grid').innerHTML = '<div class="loader">Caricamento filmografia...</div>';
+      const res = await fetch(`/api/person/${personId}`);
+      const data = await res.json();
+      renderGrid('explore-results-grid', data.items || []);
+    }
+
     function clearExploreResults() {
       document.getElementById('explore-results-wrap').style.display = 'none';
-      document.getElementById('trending-wrap').style.display = 'block';
+      document.getElementById('home-dynamic-wrap').style.display = 'block';
     }
 
     // --- SOMMELIER AI ---
@@ -704,14 +891,14 @@
         renderGrid('sommelier-grid', data.items);
         btnMore.style.display = 'inline-block';
       } catch (err) {
-        document.getElementById('sommelier-grid').innerHTML = `<div class="loader">Errore: ${escapeHtml(err.message)}</div>`;
+        document.getElementById('sommelier-grid').innerHTML = `<div class="loader">${escapeHtml(err.message)}</div>`;
       } finally {
         btn.disabled = false; btnMore.disabled = false;
         btn.textContent = 'Trova 5 titoli perfetti';
       }
     }
 
-    // --- DETTAGLI ---
+    // --- DETTAGLI + NOTE + VOTO 1-10 + ATTORI CLICCABILI + STESSO DNA ---
     async function openDetails(mediaType, tmdbId) {
       const modal = document.getElementById('detail-modal');
       const inner = document.getElementById('modal-inner');
@@ -727,14 +914,17 @@
         MODAL_WHO = d.watched_by || 'both';
 
         const providersHtml = d.providers && d.providers.length
-          ? d.providers.map(p => `<span class="provider-pill">${p.logo ? `<img src="${p.logo}">` : ''}${escapeHtml(p.name)}</span>`).join('')
-          : '<span style="color:var(--muted);font-size:0.85rem;">Non incluso in abbonamento al momento in Italia (controlla noleggio).</span>';
+          ? d.providers.map(p => `<span class="provider-pill ${p.mine?'mine':''}">${p.logo ? `<img src="${p.logo}">` : ''}${escapeHtml(p.name)}${p.mine ? ' ✓' : ''}</span>`).join('')
+          : '<span style="color:var(--muted);font-size:0.84rem;">Non incluso in abbonamento al momento in Italia.</span>';
+
+        const dirHtml = (d.directors || []).map(p => `<span class="person-chip" onclick="openPerson(${p.id}, '${escapeHtml(p.name)}')">🎬 ${escapeHtml(p.name)}</span>`).join('');
+        const castHtml = (d.cast || []).map(p => `<span class="person-chip" onclick="openPerson(${p.id}, '${escapeHtml(p.name)}')">${escapeHtml(p.name)}</span>`).join('');
 
         inner.innerHTML = `
           <div class="modal-hero" style="background-image:url('${d.backdrop || d.poster}')"></div>
           <div class="modal-content">
-            <h2 class="serif" style="font-size:1.75rem;margin-bottom:6px;">${escapeHtml(d.title)}</h2>
-            <div style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">
+            <h2 class="serif" style="font-size:1.7rem;margin-bottom:6px;">${escapeHtml(d.title)}</h2>
+            <div style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;">
               ${d.year} · ${d.runtime} · ★ ${d.vote} · ${(d.genres || []).join(', ')}
             </div>
 
@@ -747,18 +937,33 @@
 
             <div class="rate-bar">
               <button class="rate-btn ${d.user_rating==='loved'?'active':''}" onclick="saveRating('${key}','loved',this)">🔥 Adorato</button>
-              <button class="rate-btn ${d.user_rating==='ok'?'active':''}" onclick="saveRating('${key}','ok',this)">👍 Visto Ok</button>
-              <button class="rate-btn ${d.user_rating==='disliked'?'active':''}" onclick="saveRating('${key}','disliked',this)">👎 Bocciato</button>
-              <button class="rate-btn ${d.user_rating==='watchlist'?'active':''}" onclick="saveRating('${key}','watchlist',this)">🔖 In lista</button>
-              ${d.user_rating ? `<button class="rate-btn" onclick="saveRating('${key}','remove',this)">✕ Rimuovi</button>` : ''}
+              <button class="rate-btn ${d.user_rating==='ok'?'active':''}" onclick="saveRating('${key}','ok',this)">👍 Ok</button>
+              <button class="rate-btn ${d.user_rating==='disliked'?'active':''}" onclick="saveRating('${key}','disliked',this)">👎 No</button>
+              <button class="rate-btn ${d.user_rating==='watchlist'?'active':''}" onclick="saveRating('${key}','watchlist',this)">🔖 Lista</button>
+              ${d.user_rating ? `<button class="rate-btn" onclick="saveRating('${key}','remove',this)">✕</button>` : ''}
             </div>
 
-            <p style="line-height:1.6;color:#DDD6CC;margin-bottom:16px;">${escapeHtml(d.overview)}</p>
-            ${d.cast && d.cast.length ? `<div style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;"><strong>Cast:</strong> ${escapeHtml(d.cast.join(', '))}</div>` : ''}
+            <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+              <input id="modal-note" class="input-noir" style="padding:9px 12px;font-size:0.86rem;" placeholder="Nota lampo (es. S2E4, finale pazzesco...)" value="${escapeHtml(d.note || '')}" />
+              <select id="modal-score" class="input-noir" style="flex:0 0 110px;padding:9px;font-size:0.86rem;">
+                <option value="0">Voto -</option>
+                ${[10,9,8,7,6,5,4,3,2,1].map(n => `<option value="${n}" ${d.score==n?'selected':''}>${n} / 10</option>`).join('')}
+              </select>
+              <button class="btn-ghost" style="padding:9px 14px;" onclick="saveRating('${key}', '${d.user_rating || 'ok'}', null)">Salva Nota</button>
+            </div>
+
+            <p style="line-height:1.58;color:#DDD6CC;margin-bottom:14px;font-size:0.93rem;">${escapeHtml(d.overview)}</p>
+
+            ${(dirHtml || castHtml) ? `<div style="margin-bottom:14px;">${dirHtml}${castHtml}</div>` : ''}
 
             <div style="margin-bottom:16px;">
               <div class="q-label" style="margin-bottom:6px;">Dove vederlo in Italia</div>
               ${providersHtml}
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <button class="btn-ghost" id="btn-dna" onclick="loadSameDna('${key}')">🧬 Trova 3 titoli con lo stesso DNA</button>
+              <div id="dna-grid" class="movie-grid" style="margin-top:12px;"></div>
             </div>
 
             ${d.trailer_key ? `<iframe class="trailer-frame" src="https://www.youtube.com/embed/${d.trailer_key}" allowfullscreen></iframe>` : ''}
@@ -766,6 +971,23 @@
         `;
       } catch (err) {
         inner.innerHTML = `<div class="loader">Errore: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    async function loadSameDna(key) {
+      const d = ITEM_CACHE[key];
+      const btn = document.getElementById('btn-dna');
+      btn.disabled = true; btn.textContent = 'Analizzo il DNA del film...';
+      document.getElementById('dna-grid').innerHTML = '<div class="loader">Cerco 3 titoli affini...</div>';
+      try {
+        const res = await fetch('/api/same-dna', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ title: d.title, year: d.year, media_type: d.media_type, tmdb_id: d.tmdb_id })
+        });
+        const data = await res.json();
+        renderGrid('dna-grid', data.items || []);
+      } finally {
+        btn.disabled = false; btn.textContent = '🧬 Trova 3 titoli con lo stesso DNA';
       }
     }
 
@@ -784,6 +1006,8 @@
       const item = ITEM_CACHE[key];
       if (!item) return;
       const who = forcedWho || MODAL_WHO || 'both';
+      const noteEl = document.getElementById('modal-note');
+      const scoreEl = document.getElementById('modal-score');
       await fetch('/api/library', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
@@ -793,7 +1017,11 @@
           poster: item.poster || item.poster_path || '',
           year: item.year,
           rating: rating,
-          watched_by: who
+          watched_by: who,
+          note: noteEl ? noteEl.value : (item.note || ''),
+          score: scoreEl ? parseInt(scoreEl.value || 0) : (item.score || 0),
+          genres_text: (item.genres || []).join(','),
+          runtime_min: item.runtime_min || 0
         })
       });
       item.user_rating = rating === 'remove' ? null : rating;
@@ -805,17 +1033,14 @@
       if (document.getElementById('tab-library').classList.contains('active')) loadLibrary();
     }
 
-    // --- MODALITÀ COPPIA ---
+    // --- MODALITÀ COPPIA + TOUCH SWIPE ---
     async function createCoupleRoom() {
       const btn = document.getElementById('btn-couple-create');
       btn.disabled = true; btn.textContent = 'Genero la stanza...';
       try {
         const res = await fetch('/api/couple/create', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({
-            mood: getSingleVal('couple_mood'),
-            media_type: getSingleVal('couple_type')
-          })
+          body: JSON.stringify({ mood: getSingleVal('couple_mood'), media_type: getSingleVal('couple_type') })
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
@@ -858,8 +1083,7 @@
       try {
         const res = await fetch(`/api/couple/room/${ROOM.code}`);
         const data = await res.json();
-        if (!data.matches) return;
-        if (data.matches.length !== ROOM.matches.length) {
+        if (data.matches && data.matches.length !== ROOM.matches.length) {
           ROOM.matches = data.matches;
           renderCoupleStage();
         }
@@ -873,12 +1097,7 @@
       try {
         const res = await fetch('/api/couple/swipe', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({
-            code: ROOM.code,
-            player: ROOM.player,
-            tmdb_id: item.tmdb_id,
-            liked: liked
-          })
+          body: JSON.stringify({ code: ROOM.code, player: ROOM.player, tmdb_id: item.tmdb_id, liked })
         });
         const data = await res.json();
         if (data.matches && data.matches.length !== ROOM.matches.length) {
@@ -888,17 +1107,57 @@
       } catch (_) {}
     }
 
+    function bindTouchSwipe() {
+      const card = document.getElementById('active-swipe-card');
+      if (!card) return;
+      let startX = 0, currentX = 0, dragging = false;
+      const yesStamp = card.querySelector('.swipe-stamp.yes');
+      const noStamp = card.querySelector('.swipe-stamp.no');
+
+      const onStart = (x) => { startX = x; currentX = 0; dragging = true; card.style.transition = 'none'; };
+      const onMove = (x) => {
+        if (!dragging) return;
+        currentX = x - startX;
+        card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.05}deg)`;
+        const ratio = Math.min(Math.abs(currentX) / 90, 1);
+        yesStamp.style.opacity = currentX > 15 ? ratio : 0;
+        noStamp.style.opacity = currentX < -15 ? ratio : 0;
+      };
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+        if (currentX > 95) {
+          card.style.transform = 'translateX(420px) rotate(20deg)'; card.style.opacity = '0';
+          setTimeout(() => coupleSwipe(true), 180);
+        } else if (currentX < -95) {
+          card.style.transform = 'translateX(-420px) rotate(-20deg)'; card.style.opacity = '0';
+          setTimeout(() => coupleSwipe(false), 180);
+        } else {
+          card.style.transform = 'translateX(0) rotate(0)';
+          yesStamp.style.opacity = 0; noStamp.style.opacity = 0;
+        }
+      };
+
+      card.addEventListener('touchstart', e => onStart(e.touches[0].clientX), { passive: true });
+      card.addEventListener('touchmove', e => onMove(e.touches[0].clientX), { passive: true });
+      card.addEventListener('touchend', onEnd);
+      card.addEventListener('mousedown', e => onStart(e.clientX));
+      window.addEventListener('mousemove', e => { if (dragging) onMove(e.clientX); });
+      window.addEventListener('mouseup', () => { if (dragging) onEnd(); });
+    }
+
     function renderCoupleStage() {
       const stage = document.getElementById('couple-stage');
       const matchesHtml = ROOM.matches.length ? `
         <div class="match-banner">
-          <div class="serif" style="color:var(--accent-2);font-size:1.2rem;margin-bottom:10px;">🎉 È un MATCH! (${ROOM.matches.length})</div>
+          <div class="serif" style="color:var(--accent-2);font-size:1.2rem;margin-bottom:10px;">🎉 È un MATCH! (Salvati in Libreria)</div>
           ${ROOM.matches.map(m => `
             <div class="movie-card" style="margin-bottom:8px;flex-direction:row;align-items:center;" onclick="openDetails('${m.media_type}',${m.tmdb_id})">
-              <img src="${m.poster}" style="width:56px;height:84px;object-fit:cover;">
+              <img src="${m.poster}" style="width:54px;height:80px;object-fit:cover;">
               <div class="card-body">
                 <div class="card-title">${escapeHtml(m.title)} (${m.year})</div>
-                <div style="font-size:0.76rem;color:var(--accent-2);">Tocca per trailer & streaming →</div>
+                <div style="font-size:0.75rem;color:var(--accent-2);">Tocca per trailer & streaming →</div>
               </div>
             </div>
           `).join('')}
@@ -906,21 +1165,18 @@
       ` : '';
 
       const headerCode = `
-        <div class="room-code-pill" onclick="navigator.clipboard?.writeText('${ROOM.code}');alert('Codice ${ROOM.code} copiato!')" title="Tocca per copiare">
-          <span>STANZA</span>
-          <span style="color:var(--accent-2);">${ROOM.code}</span>
-          <span style="font-size:0.75rem;letter-spacing:0;">📋</span>
+        <div class="room-code-pill" onclick="navigator.clipboard?.writeText('${ROOM.code}');alert('Codice ${ROOM.code} copiato!')">
+          <span>STANZA</span><span style="color:var(--accent-2);">${ROOM.code}</span><span style="font-size:0.75rem;">📋</span>
         </div>
       `;
 
       if (ROOM.index >= ROOM.deck.length) {
         stage.innerHTML = `
-          ${headerCode}
-          ${matchesHtml}
+          ${headerCode}${matchesHtml}
           <div class="sommelier-panel">
-            <h3 class="serif" style="margin-bottom:8px;">Hai finito il mazzo!</h3>
+            <h3 class="serif" style="margin-bottom:8px;">Mazzo completato!</h3>
             <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
-              ${ROOM.matches.length ? 'Avete trovato la serata! Clicca un Match sopra per vedere dove guardarlo.' : 'Resto in attesa degli swipe dall\'altro telefono... appena c\'è un Match apparirà qui automaticamente!'}
+              ${ROOM.matches.length ? 'Tutti i Match sono stati salvati nella scheda Libreria -> ❤️ Match Coppia!' : 'Resto in attesa degli swipe dall\'altro telefono...'}
             </p>
             <button class="btn-ghost" onclick="leaveCoupleRoom()">Esci / Nuova Stanza</button>
           </div>
@@ -930,27 +1186,29 @@
 
       const item = ROOM.deck[ROOM.index];
       stage.innerHTML = `
-        ${headerCode}
-        ${matchesHtml}
-        <div style="margin-bottom:10px;font-size:0.84rem;color:var(--muted);">
-          Carta ${ROOM.index + 1} di ${ROOM.deck.length} · <a href="#" onclick="leaveCoupleRoom();return false;" style="color:var(--muted);">Esci</a>
+        ${headerCode}${matchesHtml}
+        <div style="margin-bottom:10px;font-size:0.82rem;color:var(--muted);">
+          Trascina col dito o usa i bottoni · ${ROOM.index + 1}/${ROOM.deck.length} · <a href="#" onclick="leaveCoupleRoom();return false;" style="color:var(--muted);">Esci</a>
         </div>
-        <div class="swipe-card">
+        <div class="swipe-card" id="active-swipe-card">
+          <div class="swipe-stamp yes">♥ SÌ</div>
+          <div class="swipe-stamp no">✕ NO</div>
           <div class="swipe-poster">
             <img src="${item.poster}" alt="">
             <div class="swipe-gradient"></div>
           </div>
           <div class="swipe-info">
-            <h3 class="serif" style="font-size:1.45rem;">${escapeHtml(item.title)}</h3>
-            <div style="color:var(--muted);font-size:0.85rem;margin:4px 0 10px;">${item.year} · ★ ${item.vote}</div>
-            <p style="font-size:0.9rem;color:#DDD6CC;">${escapeHtml(item.ai_reason || item.overview)}</p>
+            <h3 class="serif" style="font-size:1.4rem;">${escapeHtml(item.title)}</h3>
+            <div style="color:var(--muted);font-size:0.84rem;margin:4px 0 8px;">${item.year} · ★ ${item.vote}</div>
+            <p style="font-size:0.88rem;color:#DDD6CC;">${escapeHtml(item.ai_reason || item.overview)}</p>
           </div>
         </div>
         <div class="swipe-actions">
-          <button class="swipe-btn" onclick="coupleSwipe(false)" title="Passo">✕</button>
-          <button class="swipe-btn like" onclick="coupleSwipe(true)" title="Mi ispira!">♥</button>
+          <button class="swipe-btn" onclick="coupleSwipe(false)">✕</button>
+          <button class="swipe-btn like" onclick="coupleSwipe(true)">♥</button>
         </div>
       `;
+      bindTouchSwipe();
     }
 
     function leaveCoupleRoom() {
@@ -960,25 +1218,24 @@
       document.getElementById('couple-setup').style.display = 'grid';
     }
 
-    // --- LIBRERIA, RESET & CALIBRAZIONE ---
+    // --- LIBRERIA, SORTEGGIO, STATISTICHE, IMPORT & CALIBRAZIONE ---
     async function loadLibrary() {
       const res = await fetch('/api/library');
       const data = await res.json();
       LIBRARY_ITEMS = data.items || [];
-      const seenCount = LIBRARY_ITEMS.filter(x => x.rating !== 'watchlist').length;
-      const watchCount = LIBRARY_ITEMS.filter(x => x.rating === 'watchlist').length;
-      document.getElementById('lib-stats').textContent = `${seenCount} titoli già visti · ${watchCount} in lista da vedere`;
+      const seen = LIBRARY_ITEMS.filter(x => x.rating !== 'watchlist').length;
+      const wl = LIBRARY_ITEMS.filter(x => x.rating === 'watchlist').length;
+      const mt = LIBRARY_ITEMS.filter(x => x.is_match == 1).length;
+      document.getElementById('lib-stats').textContent = `${seen} visti · ${wl} in lista · ${mt} match di coppia`;
       renderFilteredLibrary();
     }
 
-    async function resetLibrary() {
-      if (!confirm('Vuoi davvero svuotare tutta la tua libreria (visti e lista da vedere)?')) return;
-      await fetch('/api/library/reset', { method: 'POST' });
-      await loadLibrary();
-      if (document.getElementById('calibration-box').style.display === 'block') {
-        CAL_PAGE = 1;
-        await fetchCalibrationPage(false);
-      }
+    function getFilteredLibraryList() {
+      let list = LIBRARY_ITEMS;
+      if (CURRENT_LIB_FILTER === 'match') list = list.filter(x => x.is_match == 1);
+      else if (CURRENT_LIB_FILTER !== 'all') list = list.filter(x => x.rating === CURRENT_LIB_FILTER);
+      if (CURRENT_LIB_WHO !== 'all') list = list.filter(x => (x.watched_by || 'both') === CURRENT_LIB_WHO);
+      return list;
     }
 
     function filterLibrary(filter, btn) {
@@ -996,10 +1253,98 @@
     }
 
     function renderFilteredLibrary() {
-      let list = LIBRARY_ITEMS;
-      if (CURRENT_LIB_FILTER !== 'all') list = list.filter(x => x.rating === CURRENT_LIB_FILTER);
-      if (CURRENT_LIB_WHO !== 'all') list = list.filter(x => (x.watched_by || 'both') === CURRENT_LIB_WHO);
-      renderGrid('library-grid', list);
+      renderGrid('library-grid', getFilteredLibraryList());
+    }
+
+    // SORTEGGIO (ROULETTE ANTI-INDECISIONE)
+    function runRoulette() {
+      let pool = getFilteredLibraryList();
+      if (!pool.length) pool = LIBRARY_ITEMS.filter(x => x.rating === 'watchlist' || x.is_match == 1);
+      if (!pool.length) return alert('Aggiungi prima qualche film in Watchlist o fai un Match di Coppia!');
+
+      const modal = document.getElementById('detail-modal');
+      const inner = document.getElementById('modal-inner');
+      modal.classList.add('open');
+
+      let ticks = 0;
+      const maxTicks = 14;
+      const timer = setInterval(() => {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        ticks++;
+        const done = ticks >= maxTicks;
+        inner.innerHTML = `
+          <div style="padding:28px;text-align:center;">
+            <div class="q-label" style="color:var(--accent-2);">${done ? '🎉 STASERA SI GUARDA:' : '🎲 SORTEGGIO IN CORSO...'}</div>
+            ${pick.poster_path ? `<img src="${pick.poster_path}" style="width:160px;border-radius:14px;margin:14px auto;display:block;box-shadow:0 12px 30px rgba(0,0,0,0.6);">` : ''}
+            <h2 class="serif" style="font-size:1.7rem;margin-bottom:14px;">${escapeHtml(pick.title)} (${pick.year || ''})</h2>
+            ${done ? `
+              <div style="display:flex;gap:10px;justify-content:center;">
+                <button class="btn-primary" onclick="openDetails('${pick.media_type}', ${pick.tmdb_id})">Apri Scheda & Streaming</button>
+                <button class="btn-ghost" onclick="runRoulette()">Riprova 🎲</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        if (done) clearInterval(timer);
+      }, 90);
+    }
+
+    // STATISTICHE WRAPPED
+    function toggleStats() {
+      const box = document.getElementById('stats-box');
+      if (box.style.display === 'block') { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      const seen = LIBRARY_ITEMS.filter(x => x.rating !== 'watchlist');
+      const loved = seen.filter(x => x.rating === 'loved').length;
+      const mins = seen.reduce((acc, x) => acc + (parseInt(x.runtime_min || 0) || (x.media_type === 'movie' ? 110 : 300)), 0);
+      const hours = Math.round(mins / 60);
+      const lovePct = seen.length ? Math.round((loved / seen.length) * 100) : 0;
+
+      const genreCounts = {};
+      seen.forEach(x => (x.genres_text || '').split(',').filter(Boolean).forEach(g => genreCounts[g] = (genreCounts[g] || 0) + 1));
+      const topGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(e => `${e[0]} (${e[1]})`).join(' · ');
+
+      document.getElementById('stats-content').innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">${seen.length}</div><div class="stat-lbl">Titoli visti</div></div>
+          <div class="stat-card"><div class="stat-val">~${hours}h</div><div class="stat-lbl">Ore di cinema</div></div>
+          <div class="stat-card"><div class="stat-val">${lovePct}%</div><div class="stat-lbl">Adorati 🔥</div></div>
+          <div class="stat-card"><div class="stat-val">${LIBRARY_ITEMS.filter(x=>x.is_match==1).length}</div><div class="stat-lbl">Match Coppia ❤️</div></div>
+        </div>
+        ${topGenres ? `<div style="font-size:0.86rem;color:var(--muted);"><strong>Generi più visti:</strong> ${escapeHtml(topGenres)}</div>` : ''}
+      `;
+    }
+
+    // IMPORTAZIONE MASSIVA
+    async function runBulkImport() {
+      const text = document.getElementById('import-textarea').value.trim();
+      if (!text) return;
+      const btn = document.getElementById('btn-import-go');
+      btn.disabled = true; btn.textContent = 'Importo da TMDB...';
+      document.getElementById('import-result').textContent = 'Ricerca in corso...';
+      try {
+        const res = await fetch('/api/library/import', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            text,
+            watched_by: getSingleVal('import_who'),
+            rating: getSingleVal('import_rating')
+          })
+        });
+        const d = await res.json();
+        document.getElementById('import-result').textContent =
+          `✅ Importati ${d.imported.length} titoli.` + (d.not_found.length ? ` Non trovati: ${d.not_found.join(', ')}` : '');
+        document.getElementById('import-textarea').value = '';
+        loadLibrary();
+      } finally {
+        btn.disabled = false; btn.textContent = 'Importa su TMDB';
+      }
+    }
+
+    async function resetLibrary() {
+      if (!confirm('Vuoi davvero svuotare tutta la tua libreria?')) return;
+      await fetch('/api/library/reset', { method: 'POST' });
+      await loadLibrary();
     }
 
     async function toggleCalibration() {
@@ -1017,17 +1362,13 @@
     }
 
     async function setCalibrationGenre(genre, btn) {
-      CAL_GENRE = genre;
-      CAL_PAGE = 1;
+      CAL_GENRE = genre; CAL_PAGE = 1;
       btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
       btn.classList.add('selected');
       await fetchCalibrationPage(false);
     }
 
-    async function loadMoreCalibration() {
-      CAL_PAGE++;
-      await fetchCalibrationPage(true);
-    }
+    async function loadMoreCalibration() { CAL_PAGE++; await fetchCalibrationPage(true); }
 
     async function fetchCalibrationPage(append) {
       const btn = document.getElementById('btn-cal-more');
@@ -1045,14 +1386,13 @@
     async function quickMarkSeen(key, rating, btnEl) {
       const cardEl = btnEl.closest('.movie-card');
       await saveRating(key, rating, null, CAL_WHO);
-      if (cardEl) {
-        cardEl.style.opacity = '0.22';
-        cardEl.style.pointerEvents = 'none';
-      }
+      if (cardEl) { cardEl.style.opacity = '0.22'; cardEl.style.pointerEvents = 'none'; }
       loadLibrary();
     }
 
-    loadTrending('all');
+    // Avvio
+    loadDashboard();
+    loadTrending('all', false);
   </script>
 </body>
 </html>
